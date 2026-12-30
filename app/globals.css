@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* AGORA パレット (アプリと統一) */
   --color-cream: #FBF7EC;
   --color-cream-deep: #F3E8D4;
   --color-gold: #FFE59E;
+  --color-gold-deep: #FFCDB2;
   --color-peach: #FFCDB2;
   --color-peach-deep: #FF9B8E;
   --color-coral: #D94F4F;
@@ -23,36 +23,28 @@ html, body { background: var(--color-cream); color: var(--color-ink); }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font-sans); overflow-x: hidden; font-feature-settings: "palt"; }
 
-/* タイポグラフィ基本 */
 h1, h2, h3, h4 { letter-spacing: -0.005em; }
 .font-display { font-family: var(--font-display); font-weight: 900; }
 .font-serif { font-family: var(--font-serif); }
 
-/* ====== 共通アニメーション ====== */
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes rise-slow { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rise-slow { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes drift { 0%, 100% { transform: translate(0,0) rotate(-2deg); } 50% { transform: translate(-6px, 4px) rotate(2deg); } }
 @keyframes shimmer { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
-@keyframes arch-glow {
+@keyframes shine {
   0%, 100% { box-shadow: 0 20px 50px -20px rgba(28,20,14,0.35), 0 0 0 1px rgba(255,255,255,0.4) inset, 0 0 0 0 rgba(217,79,79,0); }
   50%      { box-shadow: 0 26px 60px -18px rgba(28,20,14,0.45), 0 0 0 1px rgba(255,255,255,0.55) inset, 0 0 42px -4px rgba(217,79,79,0.28); }
-}
-@keyframes count-pop {
-  0% { opacity: 0; transform: translateY(14px); }
-  50% { opacity: 1; transform: translateY(-2px); }
-  100% { opacity: 1; transform: translateY(0); }
 }
 
 .anim-rise { animation: rise 0.7s both; }
 .anim-rise-slow { animation: rise-slow 0.9s both; }
 .anim-fade { animation: fade 1s both; }
 
-/* IntersectionObserver で付与するクラス */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
-.reveal-stagger > * { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal-stagger > * { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal-stagger.is-in > * { opacity: 1; transform: none; }
 .reveal-stagger.is-in > *:nth-child(1) { transition-delay: 0s; }
 .reveal-stagger.is-in > *:nth-child(2) { transition-delay: 0.08s; }
@@ -60,8 +52,8 @@ h1, h2, h3, h4 { letter-spacing: -0.005em; }
 .reveal-stagger.is-in > *:nth-child(4) { transition-delay: 0.24s; }
 .reveal-stagger.is-in > *:nth-child(5) { transition-delay: 0.32s; }
 .reveal-stagger.is-in > *:nth-child(6) { transition-delay: 0.4s; }
+.reveal-stagger.is-in > *:nth-child(7) { transition-delay: 0.48s; }
 
-/* ====== 筆記体の下線 ====== */
 .brush-underline {
   position: relative;
   display: inline-block;
@@ -79,15 +71,13 @@ h1, h2, h3, h4 { letter-spacing: -0.005em; }
   transform: skewX(-6deg);
 }
 
-/* ====== ホバー ====== */
-.card-tap { transition: transform 0.15s ease; }
-.card-tap:active { transform: scale(0.98); }
-@media (hover: hover) {
-  .card-tap:hover { transform: translateY(-2px); }
-}
-
-/* シマー付きCTA */
 .cta-shimmer {
   background-size: 200% auto;
   animation: shimmer 3s linear infinite;
+}
+
+/* ドットグリッド装飾 (アプリ系セクション区切り用) */
+.dot-grid {
+  background-image: radial-gradient(rgba(28,20,14,0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
 }

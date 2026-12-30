@@ -3,8 +3,7 @@
 import { useEffect } from 'react';
 
 /**
- * ページ内の .reveal / .reveal-stagger 要素を監視し、ビューポートに入ったら is-in を付与。
- * スクロール連動のフェードイン演出を一括で有効化する。
+ * .reveal / .reveal-stagger 要素をビューポート監視し、入ったら is-in を付与。
  */
 export function RevealObserver() {
   useEffect(() => {
@@ -18,7 +17,7 @@ export function RevealObserver() {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.12, rootMargin: '0px 0px -5% 0px' },
     );
     const nodes = document.querySelectorAll('.reveal, .reveal-stagger');
     nodes.forEach((n) => io.observe(n));

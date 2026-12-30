@@ -1,24 +1,21 @@
 import { ShieldIcon, EyeIcon, LockIcon, FlagIcon, PeopleIcon, ChatOffIcon } from './icons';
 
-/**
- * 安心・安全 — with/tappleの定番セクション。
- * 6項目カード。アイコンはアプリで使われているものと同系統 (線画・単色)。
- */
+/** 安心・安全 — 6項目。アイコンは全てアプリと同じもの。 */
 const ITEMS = [
   {
     Icon: PeopleIcon,
     title: '運営スタッフが常駐',
-    body: '全イベントに運営スタッフが常に在中。トラブルの芽が見えた時点で迅速に対応します。',
+    body: '全イベントに運営が常に在中。トラブルの芽が見えた時点で迅速に対応します。',
   },
   {
     Icon: ShieldIcon,
-    title: '本人確認を導入予定',
-    body: '参加時の年齢・本人確認フローを順次強化中。サクラ・業者のいない場づくりを徹底します。',
+    title: '本人確認を強化中',
+    body: '参加時の年齢・本人確認フローを順次強化中。サクラ・業者のいない場づくりを徹底。',
   },
   {
     Icon: EyeIcon,
     title: '男女比を事前に調整',
-    body: '席配置と参加人数をスタッフが事前に組み立て。偏った場にならないよう配慮しています。',
+    body: '席配置と参加人数をスタッフが事前に調整。偏った場にならないよう配慮しています。',
   },
   {
     Icon: FlagIcon,
@@ -27,13 +24,13 @@ const ITEMS = [
   },
   {
     Icon: LockIcon,
-    title: '連絡先は両想いのみ',
-    body: 'LINE / Instagram の ID は、お互いにいいねを送った時だけ公開。片想いでは相手に伝わりません。',
+    title: '連絡先は両想いだけ開示',
+    body: 'LINE / Instagram の ID は、お互いに「いいね」を送ったときだけ公開。片想いでは相手に伝わりません。',
   },
   {
     Icon: ChatOffIcon,
     title: 'アプリ内チャットなし',
-    body: 'だらだらとテキストをやり取りする設計ではありません。会った体験と、短い意思表示だけ。',
+    body: 'だらだらとテキストをやり取りする設計はしません。会った体験と、短い意思表示だけ。',
   },
 ];
 
@@ -45,9 +42,9 @@ export function SectionSafety() {
       style={{ background: '#FBF7EC', padding: '96px 0 112px' }}
     >
       <div className="relative max-w-6xl mx-auto px-5 lg:px-10">
-        <div className="reveal text-center max-w-[38rem] mx-auto mb-14 lg:mb-16">
-          <p className="text-[10px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-3">
-            ─ 安心・安全への取り組み ─
+        <div className="reveal text-center max-w-[40rem] mx-auto mb-14 lg:mb-16">
+          <p className="text-[10.5px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-4">
+            安心・安全への取り組み
           </p>
           <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[46px] leading-[1.22] tracking-[-0.01em]">
             参加してよかった、を<br />
@@ -59,24 +56,24 @@ export function SectionSafety() {
           {ITEMS.map((it) => (
             <article
               key={it.title}
-              className="relative rounded-[22px] p-6 lg:p-7 bg-white"
+              className="relative rounded-[22px] p-7 lg:p-8 bg-white"
               style={{
-                boxShadow: '0 10px 30px -22px rgba(28,20,14,0.3), 0 0 0 1px rgba(28,20,14,0.04)',
+                boxShadow: '0 12px 36px -22px rgba(28,20,14,0.28), 0 0 0 1px rgba(28,20,14,0.04)',
               }}
             >
               <span
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full mb-4"
+                className="inline-flex items-center justify-center w-14 h-14 rounded-full mb-5"
                 style={{
                   background: 'linear-gradient(135deg, #FFE59E 0%, #FFCDB2 100%)',
                   color: '#1C140E',
                 }}
               >
-                <it.Icon size={22} />
+                <it.Icon size={24} />
               </span>
-              <h3 className="font-display text-[16px] lg:text-[17px] leading-[1.4] mb-3">
+              <h3 className="font-display text-[17px] lg:text-[18px] leading-[1.4] mb-3">
                 {it.title}
               </h3>
-              <p className="text-[12px] lg:text-[12.5px] leading-[1.95] text-[color:var(--color-ink-soft)]">
+              <p className="text-[12.5px] lg:text-[13px] leading-[1.95] text-[color:var(--color-ink-soft)]">
                 {it.body}
               </p>
             </article>

@@ -35,7 +35,7 @@ const QAS: Array<{ q: string; a: React.ReactNode }> = [
     a: (
       <>
         アプリの登録は無料です。イベント参加費は会ごとに設定されており、
-        アプリ内の開催情報でご確認いただけます。
+        アプリ内の「会場」ページでご確認いただけます。
       </>
     ),
   },
@@ -69,10 +69,10 @@ export function SectionFaq() {
     >
       <div className="max-w-3xl mx-auto px-5 lg:px-10">
         <div className="reveal text-center mb-12 lg:mb-14">
-          <p className="text-[10px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-3">
-            ─ よくある質問 ─
+          <p className="text-[10.5px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-4">
+            よくある質問
           </p>
-          <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[44px] leading-[1.22] tracking-[-0.01em]">
+          <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[46px] leading-[1.22] tracking-[-0.01em]">
             気になることは、<br className="sm:hidden" />
             <span className="brush-underline">だいたい答えます。</span>
           </h2>

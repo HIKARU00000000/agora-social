@@ -1,6 +1,5 @@
 import { AgoraLogo, AgoraTypeLogo } from './agora-logo';
 
-/** 共通フッター。固有の地名・イベント情報は入れない。 */
 export function SiteFooter() {
   return (
     <footer
@@ -14,25 +13,25 @@ export function SiteFooter() {
             <AgoraTypeLogo className="text-[17px]" />
           </div>
           <p className="text-[12px] leading-[1.9] text-[color:var(--color-ink-soft)] max-w-[22rem]">
-            リアルイベントで出会って、話して、繋がる。<br />
-            「まず会う」からはじまる新しいマッチングアプリ。
+            リアルに会って、話して、繋がる。<br />
+            「まず会う」からはじまるマッチングアプリ。
           </p>
         </div>
 
         <div>
-          <p className="text-[10px] font-black tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3">SITEMAP</p>
+          <p className="text-[10px] font-black tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3">サイトマップ</p>
           <ul className="space-y-2 text-[12.5px] text-[color:var(--color-ink-soft)]">
-            <li><a href="#reasons" className="hover:text-[color:var(--color-ink)]">選ばれる理由</a></li>
-            <li><a href="#features" className="hover:text-[color:var(--color-ink)]">機能</a></li>
-            <li><a href="#steps" className="hover:text-[color:var(--color-ink)]">使い方</a></li>
+            <li><a href="#stats" className="hover:text-[color:var(--color-ink)]">実績</a></li>
+            <li><a href="#howto" className="hover:text-[color:var(--color-ink)]">使い方</a></li>
             <li><a href="#safety" className="hover:text-[color:var(--color-ink)]">安心・安全</a></li>
-            <li><a href="#event" className="hover:text-[color:var(--color-ink)]">開催情報</a></li>
+            <li><a href="#referral" className="hover:text-[color:var(--color-ink)]">紹介特典</a></li>
+            <li><a href="#venues" className="hover:text-[color:var(--color-ink)]">開催情報</a></li>
             <li><a href="#faq" className="hover:text-[color:var(--color-ink)]">よくある質問</a></li>
           </ul>
         </div>
 
         <div>
-          <p className="text-[10px] font-black tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3">CONTACT</p>
+          <p className="text-[10px] font-black tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3">お問い合わせ</p>
           <ul className="space-y-2 text-[12.5px] text-[color:var(--color-ink-soft)]">
             <li>
               <a href="mailto:agora.nagoya.official@gmail.com" className="hover:text-[color:var(--color-ink)] break-all">

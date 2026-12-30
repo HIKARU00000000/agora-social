@@ -1,12 +1,8 @@
-import { ArrowRightIcon } from './icons';
 import { AgoraLogo } from './agora-logo';
+import { ArrowRightIcon } from './icons';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 
-/**
- * 最終CTA — with/tappleの「今すぐはじめる」最終ブロックを踏襲。
- * 背景を落ち着いた暗色にして、CTAを強烈に浮かせる。
- */
 export function SectionFinalCta() {
   return (
     <section
@@ -21,26 +17,29 @@ export function SectionFinalCta() {
         aria-hidden
         className="absolute pointer-events-none"
         style={{
-          bottom: '-20%',
+          bottom: '-25%',
           left: '50%',
           transform: 'translateX(-50%)',
           width: 'min(820px, 95vw)',
           height: 'min(820px, 95vw)',
-          opacity: 0.07,
+          opacity: 0.08,
         }}
       >
         <AgoraLogo color="#1C140E" />
       </div>
 
       <div className="relative max-w-3xl mx-auto px-5 lg:px-10 text-center reveal">
-        <p className="text-[10px] font-black tracking-[0.5em] text-[color:var(--color-ink-meta)] mb-4">
-          ─ まずは触ってみよう ─
+        <span className="inline-flex w-16 h-16 lg:w-20 lg:h-20 items-center justify-center mb-6">
+          <AgoraLogo color="#1C140E" />
+        </span>
+        <p className="text-[10.5px] font-black tracking-[0.5em] text-[color:var(--color-ink-meta)] mb-4">
+          まずは触ってみよう
         </p>
-        <h2 className="font-display text-[30px] sm:text-[38px] lg:text-[54px] leading-[1.18] tracking-[-0.01em] mb-6">
+        <h2 className="font-display text-[30px] sm:text-[38px] lg:text-[56px] leading-[1.18] tracking-[-0.015em] mb-6">
           <span className="brush-underline">今すぐ、</span>はじめられます。
         </h2>
         <p className="text-[13.5px] lg:text-[14.5px] leading-[2] text-[color:var(--color-ink-soft)] max-w-[30rem] mx-auto mb-10">
-          LINE で1分で登録完了。参加するイベントが決まる前に、アプリの中を触っておけます。
+          登録は無料。会場に行く日が決まる前に、アプリの中を先に触っておけます。
         </p>
 
         <a
@@ -53,7 +52,7 @@ export function SectionFinalCta() {
             boxShadow: '0 20px 50px -14px rgba(217,79,79,0.6)',
           }}
         >
-          アプリを試す
+          アプリをはじめる
           <ArrowRightIcon size={15} color="#fff" />
         </a>
 

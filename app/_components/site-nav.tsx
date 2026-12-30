@@ -7,7 +7,6 @@ import { ArrowRightIcon } from './icons';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 
-/** 上部固定ナビ。スクロール時にバックドロップをかける。 */
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -38,11 +37,11 @@ export function SiteNav() {
         </Link>
 
         <ul className="hidden lg:flex items-center gap-7 text-[11px] font-medium text-[color:var(--color-ink-soft)]">
-          <li><a href="#reasons" className="hover:text-[color:var(--color-ink)] transition tracking-[0.1em]">選ばれる理由</a></li>
-          <li><a href="#features" className="hover:text-[color:var(--color-ink)] transition tracking-[0.1em]">機能</a></li>
-          <li><a href="#steps" className="hover:text-[color:var(--color-ink)] transition tracking-[0.1em]">使い方</a></li>
-          <li><a href="#safety" className="hover:text-[color:var(--color-ink)] transition tracking-[0.1em]">安心・安全</a></li>
-          <li><a href="#faq" className="hover:text-[color:var(--color-ink)] transition tracking-[0.1em]">よくある質問</a></li>
+          <li><a href="#stats" className="hover:text-[color:var(--color-ink)] transition tracking-[0.08em]">実績</a></li>
+          <li><a href="#howto" className="hover:text-[color:var(--color-ink)] transition tracking-[0.08em]">使い方</a></li>
+          <li><a href="#safety" className="hover:text-[color:var(--color-ink)] transition tracking-[0.08em]">安心・安全</a></li>
+          <li><a href="#referral" className="hover:text-[color:var(--color-ink)] transition tracking-[0.08em]">紹介特典</a></li>
+          <li><a href="#faq" className="hover:text-[color:var(--color-ink)] transition tracking-[0.08em]">よくある質問</a></li>
         </ul>
 
         <a
@@ -55,7 +54,7 @@ export function SiteNav() {
             boxShadow: '0 6px 18px -8px rgba(217,79,79,0.6)',
           }}
         >
-          アプリを試す
+          アプリをはじめる
           <ArrowRightIcon size={11} color="#fff" />
         </a>
       </div>

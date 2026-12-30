@@ -5,32 +5,27 @@ import { useEffect, useRef, useState } from 'react';
 const APP_BASE = 'https://agora-social-system.vercel.app';
 
 /**
- * 実スマホに近いサイズ比でアプリの画面を埋め込むモックフレーム。
- * 内部では実アプリ (agora-social-system) のプレビュー URL を iframe で表示し、
- * viewport 390px 相当をコンテナ幅に合わせて scale 計算してフィットさせる。
+ * 実アプリの画面を iframe で埋め込むスマホフレーム。
+ * viewport 390px 相当をコンテナ幅に合わせて scale 計算して表示する。
+ * - 可視範囲に入ったら iframe をロード (初期ロード重さの回避)
+ * - 画面ロード前はアプリのクリーム背景を表示 (ちらつき防止)
  */
 export function PhoneFrame({
   route,
   label,
-  autoplay = true,
+  maxWidth = 300,
 }: {
-  /** アプリ側のパス。例: /mypage?preview=1 */
   route: string;
-  /** スクリーンリーダー向けの画面名 */
   label: string;
-  autoplay?: boolean;
+  maxWidth?: number;
 }) {
   const screenRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const [visible, setVisible] = useState(false);
 
-  // 可視範囲に入ってから iframe をロード (初回表示の重さを回避)
   useEffect(() => {
     const el = screenRef.current;
-    if (!el || !autoplay) {
-      setVisible(true);
-      return;
-    }
+    if (!el) return;
     if (typeof IntersectionObserver === 'undefined') {
       setVisible(true);
       return;
@@ -44,13 +39,12 @@ export function PhoneFrame({
           }
         }
       },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
+      { threshold: 0.15, rootMargin: '0px 0px -5% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [autoplay]);
+  }, []);
 
-  // コンテナ幅に応じて iframe の scale を調整 (viewport 390px 想定)
   useEffect(() => {
     const el = screenRef.current;
     if (!el) return;
@@ -71,16 +65,15 @@ export function PhoneFrame({
       className="relative mx-auto"
       style={{
         width: '100%',
-        maxWidth: 300,
+        maxWidth,
         aspectRatio: '9 / 19',
         background: '#0D0906',
         borderRadius: '14%/7%',
         padding: '2.5% 2%',
         boxShadow:
-          '0 40px 80px -30px rgba(0,0,0,0.55), 0 16px 40px -18px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.1)',
+          '0 50px 100px -30px rgba(0,0,0,0.5), 0 20px 50px -20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
       }}
     >
-      {/* ノッチ */}
       <div
         aria-hidden
         className="absolute left-1/2 -translate-x-1/2 rounded-full"
@@ -93,7 +86,6 @@ export function PhoneFrame({
         }}
       />
 
-      {/* 画面コンテナ */}
       <div
         ref={screenRef}
         className="relative overflow-hidden"
@@ -101,7 +93,7 @@ export function PhoneFrame({
           width: '100%',
           height: '100%',
           borderRadius: '11%/5.5%',
-          background: '#FFE59E',
+          background: 'linear-gradient(180deg, #FFE59E 0%, #FFAE9A 100%)',
         }}
       >
         {visible && (
@@ -118,15 +110,13 @@ export function PhoneFrame({
               border: 'none',
               transform: `scale(${scale})`,
               transformOrigin: 'top left',
-              background: '#FFE59E',
+              background: 'transparent',
             }}
-            // iframe内でのナビやポインタ干渉を抑える (サイト上はデモとして閲覧専用)
             sandbox="allow-scripts allow-same-origin"
           />
         )}
       </div>
 
-      {/* ホームインジケータ */}
       <div
         aria-hidden
         className="absolute left-1/2 -translate-x-1/2 rounded-full"
