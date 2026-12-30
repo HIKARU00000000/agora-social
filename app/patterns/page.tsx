@@ -2,6 +2,10 @@ import { PatternA } from './_pattern-a';
 import { PatternB } from './_pattern-b';
 import { PatternC } from './_pattern-c';
 import { PatternD } from './_pattern-d';
+import { PatternE } from './_pattern-e';
+import { PatternF } from './_pattern-f';
+import { PatternG } from './_pattern-g';
+import { PatternH } from './_pattern-h';
 
 export const metadata = { title: 'パターン試作 | AGORA' };
 
@@ -50,6 +54,18 @@ export default function PatternsPage() {
 
         <PatternBanner no="D" title="斜め配置 + 奥行き — デザイン性重視の浮遊パターン" />
         <PatternD />
+
+        <PatternBanner no="E" title="tapple スタイル — 左右交互 + 画面切り抜き + STEP番号" />
+        <PatternE />
+
+        <PatternBanner no="F" title="モンパdeコンパ スタイル — 極大テキスト + CONTENTS章立て" />
+        <PatternF />
+
+        <PatternBanner no="G" title="with スタイル — 3画面横並び + ステップ番号丸バッジ" />
+        <PatternG />
+
+        <PatternBanner no="H" title="ハイブリッド (推奨候補) — B の雰囲気 + 左右交互 + 章立て" />
+        <PatternH />
       </div>
     </>
   );
