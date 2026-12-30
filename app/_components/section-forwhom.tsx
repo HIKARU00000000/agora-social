@@ -1,7 +1,6 @@
 /**
- * こんな人におすすめ — 6タイル。
- * ネガティブ要素は避け、ポジティブな自己投影ができる書き方。
- * 絵文字は使わず、SVG 小アイコンで表現。
+ * こんな人におすすめ — 全国向けの一般ニーズに絞った 6 タイル。
+ * 地域や特定イベント内容を含まない。
  */
 export function SectionForWhom() {
   return (
@@ -26,7 +25,7 @@ export function SectionForWhom() {
           <Tile accent="#FFD3DE" icon={<IconPhoneOff />} title="アプリに疲れた" body="延々と文字を打つより、会って話したい。" />
           <Tile accent="#D5E1FF" icon={<IconHand />} title="1人で来ても安心したい" body="運営スタッフが席配置から話題まで調整します。" />
           <Tile accent="#FFE3B5" icon={<IconCircles />} title="同じ時間を共有したい" body="共通の話題より、共通の空間で生まれる会話を。" />
-          <Tile accent="#C8E6C9" icon={<IconSpark />} title="名古屋で新しい出会いを" body="大須の落ち着いた隠れ家で、4時間だけの社交場。" />
+          <Tile accent="#C8E6C9" icon={<IconSpark />} title="新しい人間関係が欲しい" body="いつもの輪の外に、ゆるくつながる人を増やす。" />
         </div>
       </div>
     </section>
@@ -49,7 +48,6 @@ function Tile({
       className="relative rounded-2xl p-6 lg:p-7 bg-white overflow-hidden"
       style={{ boxShadow: '0 12px 32px -20px rgba(28,20,14,0.22), 0 0 0 1px rgba(28,20,14,0.04)' }}
     >
-      {/* アクセント */}
       <span
         aria-hidden
         className="absolute -top-8 -right-8 w-24 h-24 rounded-full"
@@ -69,7 +67,6 @@ function Tile({
   );
 }
 
-/* === SVG アイコン (絵文字NG) === */
 function IconFriends() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -1,7 +1,6 @@
 /**
- * 他のサービスとの違い — 対比ブロック。
- * 「顔を知らずに連絡先を交換するアプリ」と「顔を見て話してから繋がるAGORA」を
- * 左右対比で見せる。アプリ疲れ 67.5% の市場データを引用。
+ * 他のサービスとの違い — アプリ内の文字コミュニケーションから始まるアプリと、
+ * 会ってから繋がる AGORA の順番の違いを対比で見せる。
  */
 export function SectionContrast() {
   return (
@@ -22,17 +21,15 @@ export function SectionContrast() {
             逆なんです。
           </h2>
           <p className="mt-5 text-[13px] lg:text-[14px] leading-[2] text-[color:var(--color-ink-soft)]">
-            マッチングアプリに疲れたと感じている人は、全国で<strong className="text-[color:var(--color-ink)] font-black">67.5%</strong>。
+            「写真とプロフィールで選んで、何週間もメッセージして、やっと会う」。
             <br />
-            いくら話しても会ってみたら違う、を減らすために、
+            その順番は本当に合っているのか。
             <br />
             AGORAは<strong className="text-[color:var(--color-ink)] font-black">会ってから繋がる</strong>仕組みにしました。
           </p>
         </div>
 
-        {/* 対比 */}
         <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-          {/* 既存アプリ */}
           <div
             className="reveal relative rounded-[24px] p-7 lg:p-9 bg-white/70 border border-[color:var(--color-ink-hair)]"
             style={{ backdropFilter: 'blur(6px)' }}
@@ -54,7 +51,6 @@ export function SectionContrast() {
             </ul>
           </div>
 
-          {/* AGORA */}
           <div
             className="reveal relative rounded-[24px] p-7 lg:p-9 bg-white"
             style={{
@@ -71,9 +67,9 @@ export function SectionContrast() {
             </h3>
 
             <ul className="mt-6 space-y-3 text-[13px] text-[color:var(--color-ink)]">
-              <FlowStep n={1}>サイトから当日分を予約</FlowStep>
-              <FlowStep n={2}>会場に来て飲み会に参加</FlowStep>
-              <FlowStep n={3}>話した人とQR交換</FlowStep>
+              <FlowStep n={1}>イベントに参加</FlowStep>
+              <FlowStep n={2}>会場で話してQRを交換</FlowStep>
+              <FlowStep n={3}>気になる人にいいね</FlowStep>
               <FlowStep n={4} highlight>両想いだけで連絡先が開示</FlowStep>
             </ul>
           </div>
