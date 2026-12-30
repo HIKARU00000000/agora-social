@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react';
 import { AgoraLogo } from './agora-logo';
 import { ArrowRightIcon, MapPinIcon } from './icons';
 import { Lottie } from './lottie-player';
+import { BlobBg } from './blob-bg';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 const VENUES_URL = `${APP_URL}/venues`;
 
 /**
- * HERO。アプリ本体と同じ配色・ロゴ。装飾は E21 アーチの大型シルエットのみ。
+ * HERO。アプリ本体と同じピーチグラデーション + 円形ぼかし装飾。
  */
 export function SectionHero() {
   const [mounted, setMounted] = useState(false);
@@ -24,7 +25,9 @@ export function SectionHero() {
         background: 'linear-gradient(180deg, #FFE59E 0%, #FFAE9A 55%, #FF9B8E 100%)',
       }}
     >
-      {/* 大アーチ背景 */}
+      <BlobBg variant="warm" />
+
+      {/* 右上の大アーチシルエット */}
       <div
         aria-hidden
         className="absolute pointer-events-none"
@@ -33,31 +36,19 @@ export function SectionHero() {
           right: '-18%',
           width: 'min(900px, 90vw)',
           height: 'min(900px, 90vw)',
-          opacity: 0.09,
+          opacity: 0.07,
+          zIndex: 1,
         }}
       >
         <AgoraLogo color="#1C140E" />
       </div>
-      <div
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          bottom: '-6%',
-          left: '-8%',
-          width: '380px',
-          height: '380px',
-          background: 'radial-gradient(circle, rgba(255,229,158,0.6), transparent 70%)',
-          filter: 'blur(4px)',
-        }}
-      />
 
       <div
         className="relative max-w-6xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-center"
-        style={{ minHeight: '100svh', paddingTop: '16vh', paddingBottom: '8vh' }}
+        style={{ minHeight: '100svh', paddingTop: '16vh', paddingBottom: '8vh', zIndex: 2 }}
       >
-        {/* 左: コピー + CTA */}
+        {/* 左: ロゴ・コピー・CTA */}
         <div>
-          {/* アプリロゴ (アプリと同じE21) */}
           <div
             className="inline-flex items-center gap-3 mb-6 lg:mb-8"
             style={{ animation: 'rise 0.7s 0.05s both' }}
@@ -92,28 +83,53 @@ export function SectionHero() {
             className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
             style={{ animation: 'rise 0.8s 0.6s both' }}
           >
+            {/* メインCTA: 黒いピル型 (アプリの「自分のQRコードを表示」と同じ構造) */}
             <a
               href={APP_URL}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center justify-center gap-2 px-8 py-[18px] rounded-full text-white text-[15px] font-black tracking-[0.08em] cta-shimmer"
+              className="inline-flex items-center justify-between gap-3 px-6 py-[16px] rounded-full text-white text-[14.5px] font-black tracking-[0.04em]"
               style={{
-                background: 'linear-gradient(90deg, #E55E5E 0%, #D94F4F 50%, #E55E5E 100%)',
-                boxShadow: '0 16px 40px -10px rgba(217,79,79,0.55)',
+                background: '#1C140E',
+                boxShadow: '0 18px 40px -14px rgba(28,20,14,0.5)',
+                minWidth: 260,
               }}
             >
-              アプリをはじめる
-              <ArrowRightIcon size={15} color="#fff" />
+              <span className="flex items-center gap-3">
+                <span
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full"
+                  style={{ background: 'rgba(255,255,255,0.15)' }}
+                >
+                  <AgoraLogo color="#fff" className="w-4 h-4" />
+                </span>
+                <span className="text-left">
+                  <span className="block leading-tight">アプリをはじめる</span>
+                  <span className="block text-[10.5px] font-medium opacity-70 mt-0.5">LINEで1分</span>
+                </span>
+              </span>
+              <ArrowRightIcon size={16} color="#fff" />
             </a>
+
+            {/* サブCTA: 白いピル + 赤丸矢印 (アプリの「詳細を見る」と同じ) */}
             <a
               href={VENUES_URL}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center justify-center gap-2 px-7 py-[18px] rounded-full text-[14.5px] font-bold text-[color:var(--color-ink)] bg-white/80 border border-white/60 hover:bg-white transition"
-              style={{ backdropFilter: 'blur(8px)' }}
+              className="inline-flex items-center justify-between gap-3 px-6 py-[16px] rounded-full text-[14px] font-black text-[color:var(--color-ink)] bg-white"
+              style={{
+                boxShadow: '0 10px 28px -14px rgba(28,20,14,0.3), 0 0 0 1px rgba(28,20,14,0.04)',
+              }}
             >
-              <MapPinIcon size={16} />
-              会場を見る
+              <span className="flex items-center gap-2">
+                <MapPinIcon size={16} />
+                <span>会場を見る</span>
+              </span>
+              <span
+                className="inline-flex items-center justify-center w-7 h-7 rounded-full"
+                style={{ background: '#D94F4F', color: '#fff' }}
+              >
+                <ArrowRightIcon size={12} color="#fff" />
+              </span>
             </a>
           </div>
         </div>

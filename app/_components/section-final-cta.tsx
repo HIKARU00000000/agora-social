@@ -1,5 +1,6 @@
 import { AgoraLogo } from './agora-logo';
 import { ArrowRightIcon } from './icons';
+import { BlobBg } from './blob-bg';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 
@@ -12,6 +13,8 @@ export function SectionFinalCta() {
         padding: '112px 0 128px',
       }}
     >
+      <BlobBg variant="warm" />
+
       {/* 背景の大アーチ */}
       <div
         aria-hidden
@@ -42,18 +45,31 @@ export function SectionFinalCta() {
           登録は無料。会場に行く日が決まる前に、アプリの中を先に触っておけます。
         </p>
 
+        {/* 黒いピル CTA */}
         <a
           href={APP_URL}
           target="_blank"
           rel="noopener"
-          className="inline-flex items-center justify-center gap-2 px-10 py-5 rounded-full text-white text-[15px] font-black tracking-[0.08em] cta-shimmer"
+          className="inline-flex items-center justify-between gap-3 px-6 py-[18px] rounded-full text-white text-[15px] font-black tracking-[0.04em]"
           style={{
-            background: 'linear-gradient(90deg, #E55E5E 0%, #D94F4F 50%, #E55E5E 100%)',
-            boxShadow: '0 20px 50px -14px rgba(217,79,79,0.6)',
+            background: '#1C140E',
+            boxShadow: '0 22px 50px -14px rgba(28,20,14,0.5)',
+            minWidth: 300,
           }}
         >
-          アプリをはじめる
-          <ArrowRightIcon size={15} color="#fff" />
+          <span className="flex items-center gap-3">
+            <span
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full"
+              style={{ background: 'rgba(255,255,255,0.15)' }}
+            >
+              <AgoraLogo color="#fff" className="w-5 h-5" />
+            </span>
+            <span className="text-left">
+              <span className="block leading-tight">アプリをはじめる</span>
+              <span className="block text-[10.5px] font-medium opacity-70 mt-0.5">LINEで1分</span>
+            </span>
+          </span>
+          <ArrowRightIcon size={16} color="#fff" />
         </a>
 
         <p className="mt-10 text-[11.5px] text-[color:var(--color-ink-soft)] leading-[1.9]">
