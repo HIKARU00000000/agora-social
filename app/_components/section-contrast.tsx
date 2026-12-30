@@ -72,7 +72,7 @@ export function SectionContrast() {
 
             <ul className="mt-6 space-y-3 text-[13px] text-[color:var(--color-ink)]">
               <FlowStep n={1}>サイトから当日分を予約</FlowStep>
-              <FlowStep n={2}>会場に来て昼飲み</FlowStep>
+              <FlowStep n={2}>会場に来て飲み会に参加</FlowStep>
               <FlowStep n={3}>話した人とQR交換</FlowStep>
               <FlowStep n={4} highlight>両想いだけで連絡先が開示</FlowStep>
             </ul>

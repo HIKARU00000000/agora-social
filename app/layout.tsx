@@ -25,10 +25,10 @@ const zenMaru = Zen_Maru_Gothic({
 export const metadata: Metadata = {
   metadataBase: new URL("https://agora-social-nagoya.vercel.app"),
   title: "AGORA | 名古屋のリアルマッチング",
-  description: "名古屋・大須の隠れ家カフェで開催する、友達作り × 昼飲み会。他人のQRを読み取って、話して、気が合えばアプリで繋がる。",
+  description: "名古屋・大須の隠れ家カフェで開催する、友達作り × 飲み会。顔を見て話してから、気が合えばアプリで繋がる。",
   openGraph: {
     title: "AGORA | 名古屋のリアルマッチング",
-    description: "名古屋・大須の隠れ家カフェで開催する、友達作り × 昼飲み会。",
+    description: "名古屋・大須の隠れ家カフェで開催する、友達作り × 飲み会。",
     type: "website",
   },
 };

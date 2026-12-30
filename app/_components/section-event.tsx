@@ -80,7 +80,7 @@ export function SectionEvent() {
             </div>
 
             <h3 className="font-display text-[20px] lg:text-[24px] leading-[1.3] mb-2">
-              20代限定 昼飲み会 × リアルマッチング
+              20代限定 お昼の飲み会 × リアルマッチング
             </h3>
             <p className="text-[13px] leading-[2] text-[color:var(--color-ink-soft)] mb-6">
               カフェ貸し切り・軽食とドリンク付き。1人参加 OK、席は運営側で調整します。

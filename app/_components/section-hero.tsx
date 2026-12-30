@@ -4,9 +4,9 @@ const APP_URL = 'https://agora-social-system.vercel.app';
 
 /**
  * HERO — サイトのファーストビュー。
- * ロゴのアーチを巨大化して背景装飾として配置し、
- * 「友達作り × 昼飲み会」のメッセージと2つのCTAを置く。
- * スクロール誘導の矢印を下部に。
+ * - 背景はアプリ本体と同じゴールド→コーラルのアゴラグラデーション
+ * - 大型ロゴ(E21) の装飾を背景にうっすら
+ * - メインコピー + サブコピー + 2つのCTA
  */
 export function SectionHero() {
   return (
@@ -15,8 +15,7 @@ export function SectionHero() {
       className="relative overflow-hidden"
       style={{
         minHeight: '100svh',
-        background:
-          'radial-gradient(1200px 600px at 10% -10%, rgba(255,229,158,0.55), transparent 55%), radial-gradient(900px 500px at 110% 10%, rgba(255,205,178,0.5), transparent 55%), linear-gradient(180deg, #FBF7EC 0%, #FFF3E0 60%, #FFE3CB 100%)',
+        background: 'linear-gradient(180deg, #FFE59E 0%, #FFAE9A 55%, #FF9B8E 100%)',
       }}
     >
       {/* 背景の大アーチ (ロゴのシルエット) */}
@@ -34,46 +33,51 @@ export function SectionHero() {
       >
         <AgoraLogo color="#1C140E" />
       </div>
-      {/* 左下の装飾ドット */}
+      {/* 左下の装飾ソフト */}
       <div
         aria-hidden
         className="absolute pointer-events-none"
         style={{
           bottom: '12%',
           left: '-6%',
-          width: '260px',
-          height: '260px',
-          background: 'radial-gradient(circle, rgba(217,79,79,0.14), transparent 70%)',
+          width: '320px',
+          height: '320px',
+          background: 'radial-gradient(circle, rgba(255,229,158,0.55), transparent 70%)',
           filter: 'blur(4px)',
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute pointer-events-none"
+        style={{
+          top: '36%',
+          left: '12%',
+          width: '140px',
+          height: '140px',
+          background: 'radial-gradient(circle, rgba(217,79,79,0.18), transparent 70%)',
+          filter: 'blur(6px)',
+          animation: 'float-y 5s ease-in-out infinite',
         }}
       />
 
       {/* コンテンツ */}
       <div
         className="relative max-w-5xl mx-auto px-6 lg:px-10 flex flex-col"
-        style={{ minHeight: '100svh', paddingTop: '20vh', paddingBottom: '12vh' }}
+        style={{ minHeight: '100svh', paddingTop: '22vh', paddingBottom: '12vh' }}
       >
-        {/* アイブロー */}
-        <p
-          className="text-[10.5px] lg:text-[11.5px] font-medium text-[color:var(--color-ink-meta)] anim-rise"
-          style={{ letterSpacing: '0.55em', animationDelay: '0.1s' }}
-        >
-          NAGOYA · OSU
-        </p>
-
         {/* メインコピー */}
         <h1
-          className="font-display mt-4 lg:mt-5 text-[40px] leading-[1.18] sm:text-[48px] sm:leading-[1.16] lg:text-[72px] lg:leading-[1.08] tracking-[-0.01em] anim-rise-slow"
-          style={{ animationDelay: '0.25s' }}
+          className="font-display text-[40px] leading-[1.18] sm:text-[48px] sm:leading-[1.16] lg:text-[72px] lg:leading-[1.08] tracking-[-0.01em] anim-rise-slow"
+          style={{ animationDelay: '0.1s' }}
         >
           友達が増える、<br className="lg:hidden" />
-          <span className="brush-underline">昼飲み会。</span>
+          <span className="brush-underline">飲み会。</span>
         </h1>
 
         {/* サブ */}
         <p
           className="mt-6 lg:mt-7 text-[13.5px] lg:text-[16px] leading-[2] lg:leading-[2.1] text-[color:var(--color-ink-soft)] max-w-[32rem] anim-rise-slow"
-          style={{ animationDelay: '0.45s' }}
+          style={{ animationDelay: '0.3s' }}
         >
           名古屋・大須の隠れ家カフェに集まって、<br />
           顔を見て話してから、気が合えばアプリで繋がる。<br />
@@ -84,7 +88,7 @@ export function SectionHero() {
         {/* CTA 2つ */}
         <div
           className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 anim-rise-slow"
-          style={{ animationDelay: '0.6s' }}
+          style={{ animationDelay: '0.5s' }}
         >
           <a
             href="#event"
@@ -108,23 +112,6 @@ export function SectionHero() {
           >
             まずアプリを触ってみる
           </a>
-        </div>
-
-        {/* 下部: イベント先出し情報 */}
-        <div
-          className="mt-14 lg:mt-20 anim-fade"
-          style={{ animationDelay: '0.9s' }}
-        >
-          <div
-            className="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white/70 border border-[color:var(--color-ink-hair)]"
-            style={{ backdropFilter: 'blur(8px)' }}
-          >
-            <span className="w-2 h-2 rounded-full" style={{ background: '#D94F4F', boxShadow: '0 0 0 4px rgba(217,79,79,0.15)' }} />
-            <p className="text-[11.5px] font-bold text-[color:var(--color-ink)]">
-              次回開催: <span className="font-black">2027/1/23 (土) 12:00〜16:00</span>
-              <span className="text-[color:var(--color-ink-soft)] ml-2">· 20代限定</span>
-            </p>
-          </div>
         </div>
 
         {/* スクロールヒント (PCのみ目立たせる) */}

@@ -21,7 +21,7 @@ export function SiteFooter() {
             <AgoraTypeLogo className="text-[17px]" />
           </div>
           <p className="text-[12px] leading-[1.9] text-[color:var(--color-ink-soft)] max-w-[22rem]">
-            名古屋・大須の隠れ家カフェで開催する、友達作り × 昼飲み会。<br />
+            名古屋・大須の隠れ家カフェで開催する、友達作り × 飲み会。<br />
             顔を見て話してから、気が合えばアプリで繋がる。
           </p>
         </div>

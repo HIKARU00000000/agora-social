@@ -22,7 +22,7 @@ export function SectionForWhom() {
 
         <div className="reveal-stagger mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
           <Tile accent="#FFE59E" icon={<IconFriends />} title="友達を増やしたい" body="同世代と話せる場が欲しい。恋愛の前にまず知り合い。" />
-          <Tile accent="#FFCDB2" icon={<IconBeer />} title="昼から飲みたい" body="夜は忙しい。昼のうちに楽しく過ごしたい。" />
+          <Tile accent="#FFCDB2" icon={<IconBeer />} title="お酒を楽しみたい" body="気の合う人たちと乾杯しながらゆっくり話したい。" />
           <Tile accent="#FFD3DE" icon={<IconPhoneOff />} title="アプリに疲れた" body="延々と文字を打つより、会って話したい。" />
           <Tile accent="#D5E1FF" icon={<IconHand />} title="1人で来ても安心したい" body="運営スタッフが席配置から話題まで調整します。" />
           <Tile accent="#FFE3B5" icon={<IconCircles />} title="同じ時間を共有したい" body="共通の話題より、共通の空間で生まれる会話を。" />
