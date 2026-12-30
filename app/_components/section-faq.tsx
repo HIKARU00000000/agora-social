@@ -13,29 +13,11 @@ const QAS: Array<{ q: string; a: React.ReactNode }> = [
     ),
   },
   {
-    q: 'お酒は飲めますか?',
-    a: (
-      <>
-        イベントによって飲み放題プランもご用意しています。
-        もちろんソフトドリンクだけでの参加も可能です。
-      </>
-    ),
-  },
-  {
     q: '恋愛目的じゃなくても参加していいですか?',
     a: (
       <>
         もちろん大歓迎です。友達づくり、趣味仲間探し、転職の相談相手、
         同世代の空気感を知りたいだけ、どれも立派な理由です。
-      </>
-    ),
-  },
-  {
-    q: '服装はどうすればいいですか?',
-    a: (
-      <>
-        普段着で問題ありません。カフェでランチをするくらいの身なりで大丈夫です。
-        奇抜すぎたりだらしなさすぎない程度に、ご自分らしく。
       </>
     ),
   },
@@ -49,6 +31,15 @@ const QAS: Array<{ q: string; a: React.ReactNode }> = [
     ),
   },
   {
+    q: '料金はいくらですか?',
+    a: (
+      <>
+        アプリの登録は無料です。イベント参加費は会ごとに設定されており、
+        アプリ内の開催情報でご確認いただけます。
+      </>
+    ),
+  },
+  {
     q: '全国どこで開催していますか?',
     a: (
       <>
@@ -57,9 +48,17 @@ const QAS: Array<{ q: string; a: React.ReactNode }> = [
       </>
     ),
   },
+  {
+    q: '個人情報の取り扱いは?',
+    a: (
+      <>
+        連絡先 (LINE / Instagram) はお互いにいいねを送ってマッチ成立したときだけ
+        相手に開示されます。それまでは運営以外は誰も見られません。
+      </>
+    ),
+  },
 ];
 
-/** アコーディオン式の FAQ。 */
 export function SectionFaq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -68,12 +67,12 @@ export function SectionFaq() {
       className="relative overflow-hidden"
       style={{ background: '#FBF7EC', padding: '96px 0 112px' }}
     >
-      <div className="max-w-3xl mx-auto px-6 lg:px-10">
+      <div className="max-w-3xl mx-auto px-5 lg:px-10">
         <div className="reveal text-center mb-12 lg:mb-14">
           <p className="text-[10px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-3">
             ─ よくある質問 ─
           </p>
-          <h2 className="font-display text-[32px] lg:text-[42px] leading-[1.2] tracking-[-0.01em]">
+          <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[44px] leading-[1.22] tracking-[-0.01em]">
             気になることは、<br className="sm:hidden" />
             <span className="brush-underline">だいたい答えます。</span>
           </h2>

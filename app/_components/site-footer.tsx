@@ -1,12 +1,10 @@
 import { AgoraLogo, AgoraTypeLogo } from './agora-logo';
 
-/**
- * サイト最下部のフッター。地域名・固有イベント情報は含まない。
- */
+/** 共通フッター。固有の地名・イベント情報は入れない。 */
 export function SiteFooter() {
   return (
     <footer
-      className="relative pt-14 pb-10 px-6 lg:px-10"
+      className="relative pt-14 pb-10 px-5 lg:px-10"
       style={{ background: 'linear-gradient(180deg, #FBF7EC 0%, #F3E8D4 100%)', borderTop: '1px solid rgba(28,20,14,0.06)' }}
     >
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -16,16 +14,18 @@ export function SiteFooter() {
             <AgoraTypeLogo className="text-[17px]" />
           </div>
           <p className="text-[12px] leading-[1.9] text-[color:var(--color-ink-soft)] max-w-[22rem]">
-            リアルに集まる場所と、アプリで繋がる仕組み。<br />
-            会ってから繋がる、新しいマッチング体験を。
+            リアルイベントで出会って、話して、繋がる。<br />
+            「まず会う」からはじまる新しいマッチングアプリ。
           </p>
         </div>
 
         <div>
           <p className="text-[10px] font-black tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3">SITEMAP</p>
           <ul className="space-y-2 text-[12.5px] text-[color:var(--color-ink-soft)]">
-            <li><a href="#experience" className="hover:text-[color:var(--color-ink)]">アプリでできること</a></li>
-            <li><a href="#app" className="hover:text-[color:var(--color-ink)]">アプリ画面</a></li>
+            <li><a href="#reasons" className="hover:text-[color:var(--color-ink)]">選ばれる理由</a></li>
+            <li><a href="#features" className="hover:text-[color:var(--color-ink)]">機能</a></li>
+            <li><a href="#steps" className="hover:text-[color:var(--color-ink)]">使い方</a></li>
+            <li><a href="#safety" className="hover:text-[color:var(--color-ink)]">安心・安全</a></li>
             <li><a href="#event" className="hover:text-[color:var(--color-ink)]">開催情報</a></li>
             <li><a href="#faq" className="hover:text-[color:var(--color-ink)]">よくある質問</a></li>
           </ul>
@@ -40,22 +40,12 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <a
-                href="https://www.instagram.com/agora_matching_official/"
-                target="_blank"
-                rel="noopener"
-                className="hover:text-[color:var(--color-ink)]"
-              >
+              <a href="https://www.instagram.com/agora_matching_official/" target="_blank" rel="noopener" className="hover:text-[color:var(--color-ink)]">
                 Instagram @agora_matching_official
               </a>
             </li>
             <li>
-              <a
-                href="https://www.threads.net/@agora_matching_official"
-                target="_blank"
-                rel="noopener"
-                className="hover:text-[color:var(--color-ink)]"
-              >
+              <a href="https://www.threads.net/@agora_matching_official" target="_blank" rel="noopener" className="hover:text-[color:var(--color-ink)]">
                 Threads @agora_matching_official
               </a>
             </li>

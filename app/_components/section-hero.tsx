@@ -1,12 +1,21 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Lottie } from './lottie-player';
+import { ArrowRightIcon } from './icons';
 import { AgoraLogo } from './agora-logo';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 
 /**
- * HERO — サイトのファーストビュー。
- * 全国向けの公式ランディングとして、地域や日時を含まない普遍的なコピー。
+ * HERO — with/tapple参考のファーストビュー。
+ * 左: コピー+2CTA、右: 大きなLottieビジュアル (heroアニメ)。
+ * モバイルは縦積み。背景はアプリと同じアゴラグラデーション。
  */
 export function SectionHero() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <section
       id="top"
@@ -16,17 +25,16 @@ export function SectionHero() {
         background: 'linear-gradient(180deg, #FFE59E 0%, #FFAE9A 55%, #FF9B8E 100%)',
       }}
     >
-      {/* 背景の大アーチ (ロゴのシルエット) */}
+      {/* 背景の大アーチ */}
       <div
         aria-hidden
         className="absolute pointer-events-none"
         style={{
-          top: '8%',
-          right: '-12%',
-          width: 'min(900px, 85vw)',
-          height: 'min(900px, 85vw)',
-          opacity: 0.08,
-          animation: 'drift 14s ease-in-out infinite',
+          top: '6%',
+          right: '-14%',
+          width: 'min(820px, 85vw)',
+          height: 'min(820px, 85vw)',
+          opacity: 0.07,
         }}
       >
         <AgoraLogo color="#1C140E" />
@@ -35,84 +43,89 @@ export function SectionHero() {
         aria-hidden
         className="absolute pointer-events-none"
         style={{
-          bottom: '12%',
+          bottom: '10%',
           left: '-6%',
-          width: '320px',
-          height: '320px',
-          background: 'radial-gradient(circle, rgba(255,229,158,0.55), transparent 70%)',
+          width: '340px',
+          height: '340px',
+          background: 'radial-gradient(circle, rgba(255,229,158,0.6), transparent 70%)',
           filter: 'blur(4px)',
         }}
       />
-      <div
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          top: '36%',
-          left: '12%',
-          width: '140px',
-          height: '140px',
-          background: 'radial-gradient(circle, rgba(217,79,79,0.18), transparent 70%)',
-          filter: 'blur(6px)',
-          animation: 'float-y 5s ease-in-out infinite',
-        }}
-      />
 
       <div
-        className="relative max-w-5xl mx-auto px-6 lg:px-10 flex flex-col"
-        style={{ minHeight: '100svh', paddingTop: '22vh', paddingBottom: '12vh' }}
+        className="relative max-w-6xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-center"
+        style={{ minHeight: '100svh', paddingTop: '18vh', paddingBottom: '10vh' }}
       >
-        <h1
-          className="font-display text-[40px] leading-[1.18] sm:text-[48px] sm:leading-[1.16] lg:text-[72px] lg:leading-[1.08] tracking-[-0.01em] anim-rise-slow"
-          style={{ animationDelay: '0.1s' }}
-        >
-          友達が増える、<br className="lg:hidden" />
-          <span className="brush-underline">飲み会。</span>
-        </h1>
-
-        <p
-          className="mt-6 lg:mt-7 text-[13.5px] lg:text-[16px] leading-[2] lg:leading-[2.1] text-[color:var(--color-ink-soft)] max-w-[32rem] anim-rise-slow"
-          style={{ animationDelay: '0.3s' }}
-        >
-          リアルに集まって、顔を見て話してから、<br />
-          気が合えばアプリで繋がる。<br />
-          <span className="text-[color:var(--color-ink)] font-bold">「まず会う」ところから始まる</span>
-          リアルマッチング。
-        </p>
-
-        <div
-          className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 anim-rise-slow"
-          style={{ animationDelay: '0.5s' }}
-        >
-          <a
-            href={APP_URL}
-            target="_blank"
-            rel="noopener"
-            className="relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-white text-[14px] font-black tracking-[0.1em] cta-shimmer"
+        {/* 左: コピー */}
+        <div>
+          <p
+            className="inline-flex items-center gap-2 text-[10.5px] lg:text-[11px] font-black text-[color:var(--color-ink)] px-3 py-1.5 rounded-full mb-5 lg:mb-6"
             style={{
-              background: 'linear-gradient(90deg, #E55E5E 0%, #D94F4F 50%, #E55E5E 100%)',
-              boxShadow: '0 12px 30px -10px rgba(217,79,79,0.5)',
+              background: 'rgba(255,255,255,0.65)',
+              backdropFilter: 'blur(6px)',
+              letterSpacing: '0.18em',
+              animation: 'rise 0.7s 0.1s both',
             }}
           >
-            アプリを試す
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
-              <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
-            </svg>
-          </a>
-          <a
-            href="#app"
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-[13.5px] font-bold text-[color:var(--color-ink)] bg-white/70 border border-[color:var(--color-ink-hair)] hover:bg-white transition"
-            style={{ backdropFilter: 'blur(8px)' }}
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#D94F4F' }} />
+            REAL MATCHING APP
+          </p>
+          <h1
+            className="font-display text-[42px] leading-[1.12] sm:text-[52px] sm:leading-[1.08] lg:text-[72px] lg:leading-[1.06] tracking-[-0.015em]"
+            style={{ animation: 'rise 0.8s 0.25s both' }}
           >
-            アプリの中身を見る
-          </a>
+            会ってから、<br />
+            <span className="brush-underline">繋がるアプリ。</span>
+          </h1>
+          <p
+            className="mt-6 lg:mt-8 text-[14px] lg:text-[16.5px] leading-[2.05] text-[color:var(--color-ink-soft)] max-w-[32rem]"
+            style={{ animation: 'rise 0.8s 0.45s both' }}
+          >
+            リアルイベントで出会って、話して、気が合えばアプリで繋がる。<br />
+            「まず会う」からはじまる、新しいマッチング。
+          </p>
+          <div
+            className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+            style={{ animation: 'rise 0.8s 0.65s both' }}
+          >
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 lg:py-[18px] rounded-full text-white text-[14.5px] lg:text-[15px] font-black tracking-[0.08em] cta-shimmer"
+              style={{
+                background: 'linear-gradient(90deg, #E55E5E 0%, #D94F4F 50%, #E55E5E 100%)',
+                boxShadow: '0 14px 36px -10px rgba(217,79,79,0.55)',
+              }}
+            >
+              アプリを試す
+              <ArrowRightIcon size={15} color="#fff" />
+            </a>
+            <a
+              href="#features"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 lg:py-[18px] rounded-full text-[14px] lg:text-[14.5px] font-bold text-[color:var(--color-ink)] bg-white/80 border border-white/60 hover:bg-white transition"
+              style={{ backdropFilter: 'blur(8px)' }}
+            >
+              アプリの中身を見る
+            </a>
+          </div>
         </div>
 
-        <div
-          aria-hidden
-          className="hidden lg:flex absolute left-10 bottom-10 flex-col items-center gap-2 text-[color:var(--color-ink-meta)]"
-        >
-          <span className="text-[9.5px] font-bold" style={{ letterSpacing: '0.45em' }}>SCROLL</span>
-          <span className="w-px h-10 bg-current" style={{ animation: 'float-y 2s ease-in-out infinite' }} />
+        {/* 右: Lottie */}
+        <div className="relative flex items-center justify-center min-h-[360px] lg:min-h-[480px]">
+          <div
+            className="relative w-[320px] lg:w-[440px] max-w-full aspect-square"
+            style={{ animation: 'rise 1s 0.4s both' }}
+          >
+            {mounted && (
+              <Lottie
+                src="/onboarding/lottie/hero.json"
+                loop
+                autoplay
+                style={{ width: '100%', height: '100%' }}
+              />
+            )}
+          </div>
         </div>
       </div>
     </section>
