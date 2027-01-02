@@ -88,12 +88,6 @@ export function SectionHero() {
           }}
         />
 
-        {/* 星屑装飾 (アプリと同じ) — 動画と一緒にstickyする */}
-        <Sparkle style={{ top: '18%', left: '12%' }} size={14} delay="0s" />
-        <Sparkle style={{ top: '30%', right: '16%' }} size={11} delay="0.6s" />
-        <Sparkle style={{ top: '48%', left: '18%' }} size={9} delay="1.2s" />
-        <Sparkle style={{ top: '58%', right: '12%' }} size={13} delay="0.3s" />
-        <Sparkle style={{ bottom: '22%', left: '24%' }} size={10} delay="1.6s" />
       </div>
 
       <div
