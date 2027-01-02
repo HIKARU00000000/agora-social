@@ -1,37 +1,33 @@
 /**
- * 開催の雰囲気セクション — 写真コラージュでその日の空気を伝える。
+ * 開催の雰囲気セクション — 2枚横並びの自動スライドカルーセルで空気感を伝える。
  *
- * - メインの大タイル + 小タイルの非対称グリッド
- * - 写真がまだない箇所はプレースホルダ (ピーチ/サンセット系グラデ)
- * - テキストは最小限、画像で訴求
- * - 背景は transparent (global の warm グラデを見せる)
- *
- * 既存のポスター画像 (public/videos/event-vibes-poster.jpg) を メインタイルに使用。
- * 他タイルは写真が揃い次第 <img src="..." /> に差し替え。
+ * - 見出し「参加目的は自由」
+ * - 画像は 2 枚並べて見える状態で横方向に自動スライド(ループ)
+ * - CSS keyframes で滑らかに流す、seamless loop のために画像配列を2回繰り返す
+ * - 写真が揃い次第 tiles の src を実画像パスに置換
  */
 
 type Tile = {
-  /** 画像ソース (未設定ならプレースホルダ) */
   src?: string;
-  /** プレースホルダ背景 */
   bg: string;
-  /** プレースホルダ用のキャプション (写真入れ替え後は消える) */
   hint?: string;
 };
 
-const MAIN_TILE: Tile = {
-  src: '/videos/event-vibes-poster.jpg',
-  bg: 'linear-gradient(135deg, #FFE59E 0%, #FFAE9A 100%)',
-};
-
-const SUB_TILES: Tile[] = [
+const TILES: Tile[] = [
+  { src: '/videos/event-vibes-poster.jpg', bg: 'linear-gradient(135deg, #FFE59E 0%, #FFAE9A 100%)' },
   { bg: 'linear-gradient(135deg, #FFCDB2 0%, #FF9B8E 100%)', hint: '乾杯' },
   { bg: 'linear-gradient(135deg, #FFE59E 0%, #FFCDB2 100%)', hint: '会話' },
   { bg: 'linear-gradient(135deg, #FFAE9A 0%, #FFCDB2 100%)', hint: '席替え' },
   { bg: 'linear-gradient(135deg, #FFCDB2 0%, #FFE59E 100%)', hint: '交換' },
+  { bg: 'linear-gradient(135deg, #FFCDB2 0%, #FF9B8E 100%)', hint: 'そのほか' },
 ];
 
 export function SectionAtmosphere() {
+  /* seamless loop のためにタイル配列を 2 回繰り返す */
+  const loopTiles = [...TILES, ...TILES];
+  /* 1 枚の時間 × 枚数で全体の秒数 (1 枚 = 5s) */
+  const durationSec = TILES.length * 5;
+
   return (
     <section
       id="atmosphere"
@@ -60,28 +56,34 @@ export function SectionAtmosphere() {
             どんな理由でも、気軽に参加できます。
           </p>
         </div>
+      </div>
 
-        {/* コラージュグリッド */}
+      {/* カルーセル (端まで使うため max-w 外) */}
+      <div
+        className="reveal relative"
+        style={{
+          overflow: 'hidden',
+          maskImage:
+            'linear-gradient(90deg, transparent 0, black 6%, black 94%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(90deg, transparent 0, black 6%, black 94%, transparent 100%)',
+        }}
+      >
         <div
-          className="reveal-stagger"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(6, 1fr)',
-            gridAutoRows: '80px',
-            gap: 10,
+            display: 'flex',
+            width: 'max-content',
+            animation: `atmosphere-slide ${durationSec}s linear infinite`,
           }}
+          className="atmosphere-track"
         >
-          {/* メイン: 4 カラム x 4 行 */}
-          <PhotoTile tile={MAIN_TILE} cols={4} rows={4} rounded={28} />
-          {/* サブ: 2 カラム x 2 行 x 2 個 */}
-          <PhotoTile tile={SUB_TILES[0]} cols={2} rows={2} rounded={20} />
-          <PhotoTile tile={SUB_TILES[1]} cols={2} rows={2} rounded={20} />
-          {/* 下段: 2 カラム x 2 行 x 3 個 */}
-          <PhotoTile tile={SUB_TILES[2]} cols={2} rows={2} rounded={20} />
-          <PhotoTile tile={SUB_TILES[3]} cols={2} rows={2} rounded={20} />
-          <PhotoTile tile={{ bg: 'linear-gradient(135deg, #FFCDB2 0%, #FFE59E 100%)', hint: 'そのほか' }} cols={2} rows={2} rounded={20} />
+          {loopTiles.map((tile, i) => (
+            <PhotoTile key={i} tile={tile} />
+          ))}
         </div>
+      </div>
 
+      <div className="relative max-w-6xl mx-auto px-5 lg:px-10">
         <p className="mt-10 text-center text-[11.5px] lg:text-[12px] text-[color:var(--color-ink-meta)] font-medium leading-[1.9] max-w-[34rem] mx-auto">
           ※ ビジネスの勧誘・MLM・宗教活動・その他営業目的での
           <br className="sm:hidden" />
@@ -90,29 +92,33 @@ export function SectionAtmosphere() {
           違反が発覚した場合は即時退会・再登録不可となります。
         </p>
       </div>
+
+      <style>{`
+        @keyframes atmosphere-slide {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        /* ホバー時に動きを止める (PC UX) */
+        @media (hover: hover) {
+          .atmosphere-track:hover { animation-play-state: paused; }
+        }
+      `}</style>
     </section>
   );
 }
 
-function PhotoTile({
-  tile,
-  cols,
-  rows,
-  rounded,
-}: {
-  tile: Tile;
-  cols: number;
-  rows: number;
-  rounded: number;
-}) {
+function PhotoTile({ tile }: { tile: Tile }) {
   return (
     <div
       style={{
-        gridColumn: `span ${cols}`,
-        gridRow: `span ${rows}`,
-        position: 'relative',
-        borderRadius: rounded,
+        flex: '0 0 auto',
+        /* モバイルは 2 枚が横に並ぶサイズ (48vw ぐらい) + gap */
+        width: 'clamp(160px, 46vw, 340px)',
+        aspectRatio: '4 / 5',
+        marginRight: 12,
+        borderRadius: 22,
         overflow: 'hidden',
+        position: 'relative',
         background: tile.bg,
         boxShadow:
           '0 20px 50px -24px rgba(28,20,14,0.35), 0 6px 14px -8px rgba(28,20,14,0.15), 0 0 0 1px rgba(28,20,14,0.04)',
@@ -133,7 +139,7 @@ function PhotoTile({
           }}
         />
       ) : (
-        // プレースホルダ
+        // プレースホルダ (n ロゴ + キャプション)
         <>
           <svg
             aria-hidden
@@ -142,8 +148,8 @@ function PhotoTile({
               position: 'absolute',
               right: -20,
               bottom: -20,
-              width: 120,
-              height: 120,
+              width: 140,
+              height: 140,
               opacity: 0.1,
             }}
           >
@@ -166,7 +172,7 @@ function PhotoTile({
             >
               <span
                 style={{
-                  fontSize: 10,
+                  fontSize: 11,
                   fontWeight: 900,
                   letterSpacing: '0.3em',
                   color: 'rgba(28,20,14,0.42)',
