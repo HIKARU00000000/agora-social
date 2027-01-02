@@ -5,6 +5,7 @@ import { SiteNav } from "./_components/site-nav";
 import { SiteFooter } from "./_components/site-footer";
 import { RevealObserver } from "./_components/reveal-observer";
 import { GlobalWatercolorBg } from "./_components/blob-bg";
+import { ScrollReset } from "./_components/scroll-reset";
 
 const notoJp = Noto_Sans_JP({
   variable: "--font-noto-jp",
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ja" className={`${notoJp.variable} ${cormorant.variable} ${zenMaru.variable} antialiased`}>
       <body>
+        <ScrollReset />
         <GlobalWatercolorBg />
         <RevealObserver />
         <SiteNav />
