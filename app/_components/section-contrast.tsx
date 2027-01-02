@@ -17,7 +17,7 @@ import { PeopleIcon, DoorIcon, QrIcon } from './icons';
 const APP_PAINS = [
   { n: '1', text: '延々と続くスワイプやチャットに疲れる' },
   { n: '2', text: '会うまでに、時間がかかる' },
-  { n: '3', text: '会ってみたら「何か違う」' },
+  { n: '3', text: '会ってみたら何か違った' },
   { n: '4', text: '1対1でいきなり会うのが怖い' },
 ];
 
