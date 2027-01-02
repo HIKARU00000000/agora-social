@@ -1,21 +1,31 @@
 import { PeopleIcon, DoorIcon, QrIcon } from './icons';
 
 /**
- * 差別化比較セクション — 「よくあるマッチングアプリ vs AGORA」。
- * 横並びで同じ情報構造を見せて、順番の違いを強調する。
+ * 差別化比較セクション — 「マッチングアプリ疲れ」軸の訴求。
+ *
+ * ペルソナ: 既存マッチングアプリに疲れて辞めた/休止中の人
+ * - 延々チャットのストレス
+ * - 会うまで数週間かかる
+ * - ようやく会っても「何か違う」
+ * - 1対1で会うのが怖い
+ *
+ * AGORAはその解決策:
+ * - イベントで直接会える(いきなり1対1じゃないから怖くない)
+ * - 人柄・雰囲気がその場で分かる
+ * - 気が合えばアプリで繋がって、後日仲良くなる
  */
-const APP_FLOW = [
-  { n: '1', text: 'プロフィールを作る' },
-  { n: '2', text: '写真でひたすらスワイプ' },
-  { n: '3', text: 'テキストで何度もやり取り' },
-  { n: '4', text: 'やっと実際に会う' },
+const APP_PAINS = [
+  { n: '1', text: '延々と続くチャットに疲れる' },
+  { n: '2', text: '会うまでに、時間がかかる' },
+  { n: '3', text: '会ってみたら「何か違う」' },
+  { n: '4', text: '1対1でいきなり会うのが怖い' },
 ];
 
 const AGORA_FLOW = [
-  { n: '1', text: 'イベントに参加 (リアル)', icon: DoorIcon },
-  { n: '2', text: '会場で実際に話す', icon: PeopleIcon },
-  { n: '3', text: '気になる人のQRを読み取り', icon: QrIcon },
-  { n: '4', text: '両想いで連絡先が開示', highlight: true },
+  { n: '1', text: 'イベントで直接会える', icon: DoorIcon },
+  { n: '2', text: '1回の参加で、大勢の人と繋がれる', icon: PeopleIcon },
+  { n: '3', text: '人柄・雰囲気が、その場で分かる' },
+  { n: '4', text: 'お互い気が合えばアプリで繋がれる', icon: QrIcon, highlight: true },
 ];
 
 export function SectionContrast() {
@@ -24,49 +34,51 @@ export function SectionContrast() {
       id="contrast"
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #FBF7EC 0%, #FFF3E0 100%)',
-        padding: '96px 0 112px',
+        background: 'transparent',
+        /* wrapper 上部 60px の動画可視領域を避けて、さらに他セクションと
+           同じくらい余裕のある余白をタイトル前に持たせる。 */
+        padding: '140px 0 112px',
       }}
     >
       <div className="relative max-w-6xl mx-auto px-5 lg:px-10">
-        <div className="reveal text-center max-w-[40rem] mx-auto mb-14 lg:mb-16">
+        <div className="reveal text-center max-w-[40rem] mx-auto mb-10 lg:mb-14">
           <p className="text-[10.5px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-4">
-            他のアプリと何が違うのか
+            マッチングアプリに、疲れていませんか？
           </p>
           <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[46px] leading-[1.22] tracking-[-0.01em]">
-            <span className="brush-underline">会う順番</span>が<br className="sm:hidden" />
-            逆なんです。
+            <span className="brush-underline">既存のアプリ</span>との違い
           </h2>
-          <p className="mt-5 text-[13px] lg:text-[14px] leading-[2] text-[color:var(--color-ink-soft)]">
-            「文字でやり取り → 会う」ではなく、「会う → 文字」。<br />
-            写真と自己紹介だけで判断する時間を、短く。
+          <p className="mt-6 text-[13.5px] lg:text-[15px] leading-[2.05] text-[color:var(--color-ink-soft)]">
+            どれだけチャットを重ねても、
+            <br />
+            気の合う相手には、なかなか出会えない。
+            <br />
+            AGORAは、「まず会ってから繋がる」ことから始めます。
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-          {/* 左: よくあるアプリ */}
-          <article
-            className="reveal relative rounded-[28px] p-7 lg:p-10 bg-white/70 border border-[color:var(--color-ink-hair)]"
-            style={{ backdropFilter: 'blur(6px)' }}
-          >
-            <p className="text-[10.5px] font-black tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3">
-              よくあるマッチングアプリ
+        <div className="reveal-stagger grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 items-stretch">
+          {/* 左: よくあるマッチングアプリ (通常の視覚ウェイト) */}
+          <article className="relative rounded-[20px] lg:rounded-[28px] p-4 sm:p-6 lg:p-9 bg-white border border-[color:var(--color-ink-hair)]">
+            <p className="text-[9.5px] lg:text-[10.5px] font-black tracking-[0.2em] lg:tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-2 lg:mb-3 leading-tight">
+              よくある
+              <br />
+              マッチングアプリ
             </p>
-            <h3 className="font-display text-[22px] lg:text-[26px] leading-[1.35] mb-6 text-[color:var(--color-ink-soft)]">
-              会うまでが長い。<br />
-              <s>実際に会ってみたら</s>違う。
+            <h3 className="font-display text-[15px] sm:text-[18px] lg:text-[24px] leading-[1.35] mb-4 lg:mb-6 text-[color:var(--color-ink)]">
+              会うまでが、長い。
             </h3>
 
-            <ol className="space-y-4">
-              {APP_FLOW.map((f, i) => (
-                <li key={i} className="flex items-start gap-4">
+            <ol className="space-y-2.5 lg:space-y-4">
+              {APP_PAINS.map((f, i) => (
+                <li key={i} className="flex items-start gap-2 lg:gap-3">
                   <span
-                    className="flex-shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full font-black text-[12px]"
-                    style={{ background: 'rgba(28,20,14,0.08)', color: 'rgba(28,20,14,0.45)' }}
+                    className="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 lg:w-9 lg:h-9 rounded-full font-black text-[10px] lg:text-[12px]"
+                    style={{ background: 'rgba(28,20,14,0.08)', color: 'rgba(28,20,14,0.6)' }}
                   >
                     {f.n}
                   </span>
-                  <span className="text-[14px] text-[color:var(--color-ink-soft)] leading-[1.75] pt-1.5">
+                  <span className="text-[11.5px] sm:text-[13px] lg:text-[14px] text-[color:var(--color-ink)] leading-[1.6] pt-0.5 lg:pt-1.5">
                     {f.text}
                   </span>
                 </li>
@@ -74,26 +86,24 @@ export function SectionContrast() {
             </ol>
           </article>
 
-          {/* 右: AGORA */}
+          {/* 右: AGORA (赤枠で強調 + 脈打つグロー) */}
           <article
-            className="reveal relative rounded-[28px] p-7 lg:p-10 bg-white"
-            style={{
-              boxShadow: '0 30px 70px -28px rgba(217,79,79,0.4), 0 0 0 2px #D94F4F inset',
-            }}
+            className="relative rounded-[20px] lg:rounded-[28px] p-4 sm:p-6 lg:p-9 bg-white agora-card-pulse"
           >
-            <p className="text-[10.5px] font-black tracking-[0.3em] mb-3" style={{ color: '#D94F4F' }}>
-              AGORA のリアルマッチング
+            <p className="text-[9.5px] lg:text-[10.5px] font-black tracking-[0.2em] lg:tracking-[0.3em] mb-2 lg:mb-3 leading-tight" style={{ color: '#D94F4F' }}>
+              AGORAの
+              <br />
+              リアルマッチング
             </p>
-            <h3 className="font-display text-[22px] lg:text-[28px] leading-[1.3] mb-6">
-              まず<span className="brush-underline">会って、</span><br />
-              話してから、繋がる。
+            <h3 className="font-display text-[15px] sm:text-[18px] lg:text-[24px] leading-[1.3] mb-4 lg:mb-6">
+              <span className="brush-underline">まず会う</span>、だから速い。
             </h3>
 
-            <ol className="space-y-4">
+            <ol className="space-y-2.5 lg:space-y-4">
               {AGORA_FLOW.map((f, i) => (
-                <li key={i} className="flex items-start gap-4">
+                <li key={i} className="flex items-start gap-2 lg:gap-3">
                   <span
-                    className="flex-shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full font-black text-[12px]"
+                    className="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 lg:w-9 lg:h-9 rounded-full font-black text-[10px] lg:text-[12px]"
                     style={{
                       background: f.highlight ? '#D94F4F' : '#1C140E',
                       color: '#fff',
@@ -101,20 +111,27 @@ export function SectionContrast() {
                   >
                     {f.n}
                   </span>
-                  <span className="flex items-center gap-2 pt-1.5">
-                    <span className={`text-[14px] text-[color:var(--color-ink)] leading-[1.75] ${f.highlight ? 'font-black' : 'font-bold'}`}>
-                      {f.text}
-                    </span>
-                    {f.icon && (
-                      <span className="text-[color:var(--color-ink-meta)]">
-                        <f.icon size={16} />
-                      </span>
-                    )}
+                  <span className={`text-[11.5px] sm:text-[13px] lg:text-[14px] text-[color:var(--color-ink)] leading-[1.6] pt-0.5 lg:pt-1.5 ${f.highlight ? 'font-black' : 'font-bold'}`}>
+                    {f.text}
                   </span>
                 </li>
               ))}
             </ol>
           </article>
+        </div>
+
+        {/* クロージングメッセージ */}
+        <div className="reveal mt-12 lg:mt-16 text-center max-w-[38rem] mx-auto">
+          <p className="font-display text-[20px] sm:text-[24px] lg:text-[30px] leading-[1.5] tracking-[-0.01em] text-[color:var(--color-ink)]">
+            本当に合う人は、
+            <br />
+            <span className="brush-underline">会ってみないと、分からない。</span>
+          </p>
+          <p className="mt-6 text-[12.5px] lg:text-[14px] leading-[2] text-[color:var(--color-ink-soft)]">
+            会う前の理想と、会ったあとに惹かれる相手は、違います。
+            <br />
+            だから AGORA は、まず会って仲良くなれる場所を用意しました。
+          </p>
         </div>
       </div>
     </section>

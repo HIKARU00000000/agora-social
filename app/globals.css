@@ -19,9 +19,14 @@
   --font-display: var(--font-zen-maru), var(--font-noto-jp), sans-serif;
 }
 
-html, body { background: var(--color-cream); color: var(--color-ink); }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { font-family: var(--font-sans); overflow-x: hidden; font-feature-settings: "palt"; }
+html, body { color: var(--color-ink); }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* アプリ本体と同じサンセットグラデを全ページで固定表示 */
+  background: linear-gradient(180deg, #FFE59E 0%, #FF9B8E 100%) fixed;
+}
+body { font-family: var(--font-sans); overflow-x: hidden; font-feature-settings: "palt"; background: transparent; }
 
 h1, h2, h3, h4 { letter-spacing: -0.005em; }
 .font-display { font-family: var(--font-display); font-weight: 900; }
@@ -42,10 +47,38 @@ h1, h2, h3, h4 { letter-spacing: -0.005em; }
 .anim-rise-slow { animation: rise-slow 0.9s both; }
 .anim-fade { animation: fade 1s both; }
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
-.reveal.is-in { opacity: 1; transform: none; }
-.reveal-stagger > * { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal-stagger.is-in > * { opacity: 1; transform: none; }
+/* カード/モーダル要素のスクロール連動 pop-in アニメーション。
+   デフォルトは可視 (no-JS / JSエラー / 古いブラウザでも必ず見える)。
+   JS 側で html に .js-reveal-ready を付与してから初期非表示を有効化し、
+   is-in 付与時に @keyframes でクラス追加=発火する仕組みに。 */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(32px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes reveal-stagger-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.reveal { opacity: 1; transform: none; }
+html.js-reveal-ready .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(32px) scale(0.94);
+  will-change: opacity, transform;
+}
+html.js-reveal-ready .reveal.is-in {
+  animation: reveal-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-stagger > * { opacity: 1; transform: none; }
+html.js-reveal-ready .reveal-stagger:not(.is-in) > * {
+  opacity: 0;
+  transform: translateY(26px) scale(0.95);
+  will-change: opacity, transform;
+}
+html.js-reveal-ready .reveal-stagger.is-in > * {
+  animation: reveal-stagger-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 .reveal-stagger.is-in > *:nth-child(1) { transition-delay: 0s; }
 .reveal-stagger.is-in > *:nth-child(2) { transition-delay: 0.08s; }
 .reveal-stagger.is-in > *:nth-child(3) { transition-delay: 0.16s; }
@@ -53,6 +86,35 @@ h1, h2, h3, h4 { letter-spacing: -0.005em; }
 .reveal-stagger.is-in > *:nth-child(5) { transition-delay: 0.32s; }
 .reveal-stagger.is-in > *:nth-child(6) { transition-delay: 0.4s; }
 .reveal-stagger.is-in > *:nth-child(7) { transition-delay: 0.48s; }
+
+/* モーダル風 "飛び出し" (タイポや大目玉カードに) */
+@keyframes pop-in {
+  0%   { opacity: 0; transform: translateY(40px) scale(0.86); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reveal-pop { opacity: 1; transform: none; }
+html.js-reveal-ready .reveal-pop:not(.is-in) {
+  opacity: 0;
+  transform: translateY(40px) scale(0.86);
+  will-change: opacity, transform;
+}
+html.js-reveal-ready .reveal-pop.is-in {
+  animation: pop-in 0.7s cubic-bezier(0.34, 1.26, 0.64, 1) forwards;
+}
+
+/* プリファレンスで減らす設定の人には動きを抑制 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-stagger > *, .reveal-pop {
+    transition: opacity 0.4s ease;
+    transform: none;
+    animation: none;
+  }
+  .reveal.is-in, .reveal-stagger.is-in > *, .reveal-pop.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 .brush-underline {
   position: relative;
@@ -80,4 +142,34 @@ h1, h2, h3, h4 { letter-spacing: -0.005em; }
 .dot-grid {
   background-image: radial-gradient(rgba(28,20,14,0.12) 1px, transparent 1px);
   background-size: 18px 18px;
+}
+
+/* 比較セクションの AGORA カード用: 赤枠が脈打って視線を引く */
+@keyframes agoraCardPulse {
+  0%, 100% {
+    box-shadow:
+      0 20px 50px -22px rgba(217,79,79,0.4),
+      0 0 0 2px #D94F4F inset,
+      0 0 0 0 rgba(217,79,79,0);
+  }
+  50% {
+    box-shadow:
+      0 26px 60px -20px rgba(217,79,79,0.55),
+      0 0 0 2.5px #D94F4F inset,
+      0 0 40px -4px rgba(217,79,79,0.35);
+  }
+}
+
+@utility agora-card-pulse {
+  animation: agoraCardPulse 3.2s ease-in-out infinite;
+  will-change: box-shadow;
+  box-shadow:
+    0 20px 50px -22px rgba(217,79,79,0.4),
+    0 0 0 2px #D94F4F inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agora-card-pulse {
+    animation: none;
+  }
 }

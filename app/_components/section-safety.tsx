@@ -1,5 +1,4 @@
 import { ShieldIcon, EyeIcon, LockIcon, FlagIcon, PeopleIcon, ChatOffIcon } from './icons';
-import { BlobBg } from './blob-bg';
 
 /** 安心・安全 — 6項目。アイコンは丸いカラフルバッジ (アプリの3カードに合わせる)。 */
 const ITEMS = [
@@ -7,7 +6,7 @@ const ITEMS = [
   { Icon: ShieldIcon,  title: '本人確認を強化中',         body: '参加時の年齢・本人確認フローを順次強化中。サクラ・業者のいない場づくりを徹底。', bg: '#8B6E2F' },
   { Icon: EyeIcon,     title: '男女比を事前に調整',       body: '席配置と参加人数をスタッフが事前に調整。偏った場にならないよう配慮しています。', bg: '#4A6D9E' },
   { Icon: FlagIcon,    title: '通報・ブロック機能',       body: '気になる相手は即時にブロック・通報可能。再発防止までを運営が追跡します。',       bg: '#D94F4F' },
-  { Icon: LockIcon,    title: '連絡先は両想いだけ開示',   body: 'LINE / Instagram の ID は、お互いに「いいね」を送ったときだけ公開。',           bg: '#1C140E' },
+  { Icon: LockIcon,    title: '連絡先はお互いの合図で開示',   body: 'LINE / Instagram の ID は、お互いに「いいね」を送ったときだけ公開。',           bg: '#1C140E' },
   { Icon: ChatOffIcon, title: 'アプリ内チャットなし',     body: 'だらだらとテキストをやり取りする設計はしません。会った体験と、短い意思表示だけ。', bg: '#9C2E5B' },
 ];
 
@@ -17,11 +16,10 @@ export function SectionSafety() {
       id="safety"
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #FBF7EC 0%, #FFE59E 100%)',
+        background: 'transparent',
         padding: '96px 0 112px',
       }}
     >
-      <BlobBg variant="cream" />
 
       <div className="relative max-w-6xl mx-auto px-5 lg:px-10">
         <div className="reveal text-center max-w-[40rem] mx-auto mb-14 lg:mb-16">

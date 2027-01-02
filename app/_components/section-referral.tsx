@@ -1,6 +1,5 @@
 import { PhoneFrame } from './phone-frame';
 import { ArrowRightIcon, GiftIcon } from './icons';
-import { BlobBg } from './blob-bg';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 const REFERRAL_URL = `${APP_URL}/referral`;
@@ -20,11 +19,10 @@ export function SectionReferral() {
       id="referral"
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #FFCDB2 0%, #FFAE9A 100%)',
+        background: 'transparent',
         padding: '112px 0 128px',
       }}
     >
-      <BlobBg variant="warm" />
 
       <div className="relative max-w-6xl mx-auto px-5 lg:px-10">
         <div className="reveal text-center mb-12 lg:mb-14">

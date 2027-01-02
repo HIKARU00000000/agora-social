@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { AgoraLogo, AgoraTypeLogo } from './agora-logo';
+import { AgoraAppIcon } from './agora-logo';
 import { ArrowRightIcon } from './icons';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
@@ -29,11 +29,36 @@ export function SiteNav() {
       }}
     >
       <div className="max-w-6xl mx-auto px-5 lg:px-10 flex items-center justify-between h-14 lg:h-16">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center w-7 h-7 lg:w-8 lg:h-8">
-            <AgoraLogo color="#1C140E" />
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="inline-flex lg:hidden">
+            <AgoraAppIcon size={34} radius={8} />
           </span>
-          <AgoraTypeLogo className="text-[13px] lg:text-[15px]" />
+          <span className="hidden lg:inline-flex">
+            <AgoraAppIcon size={38} radius={9} />
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span
+              className="text-[13px] lg:text-[14.5px]"
+              style={{
+                fontFamily: "var(--font-noto-jp), 'Hiragino Sans', sans-serif",
+                fontWeight: 900,
+                letterSpacing: '0.02em',
+                color: 'var(--color-ink)',
+              }}
+            >
+              AGORA
+            </span>
+            <span
+              className="text-[9.5px] lg:text-[10.5px] mt-0.5"
+              style={{
+                color: 'var(--color-ink-meta)',
+                fontWeight: 700,
+                letterSpacing: '0.04em',
+              }}
+            >
+              名古屋発のリアルマッチングサービス
+            </span>
+          </span>
         </Link>
 
         <ul className="hidden lg:flex items-center gap-7 text-[11px] font-medium text-[color:var(--color-ink-soft)]">

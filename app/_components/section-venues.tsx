@@ -1,6 +1,5 @@
 import { PhoneFrame } from './phone-frame';
 import { ArrowRightIcon, MapPinIcon } from './icons';
-import { BlobBg } from './blob-bg';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 const VENUES_URL = `${APP_URL}/venues`;
@@ -11,11 +10,10 @@ export function SectionVenues() {
       id="venues"
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #FFAE9A 0%, #FFE59E 100%)',
+        background: 'transparent',
         padding: '96px 0 112px',
       }}
     >
-      <BlobBg variant="warm" />
 
       <div className="relative max-w-6xl mx-auto px-5 lg:px-10">
         <div className="reveal text-center mb-12 lg:mb-14 max-w-[36rem] mx-auto">

@@ -1,6 +1,5 @@
 import { AgoraLogo } from './agora-logo';
 import { ArrowRightIcon } from './icons';
-import { BlobBg } from './blob-bg';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 
@@ -9,11 +8,10 @@ export function SectionFinalCta() {
     <section
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #FFE59E 0%, #FFAE9A 100%)',
+        background: 'transparent',
         padding: '112px 0 128px',
       }}
     >
-      <BlobBg variant="warm" />
 
       {/* 背景の大アーチ */}
       <div

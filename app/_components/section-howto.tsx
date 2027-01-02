@@ -53,7 +53,7 @@ const SLIDES: Slide[] = [
   {
     key: 'match',
     no: '04',
-    title: <>両想いの瞬間、<br />アプリがお祝い。</>,
+    title: <>お互いに気になれば、<br />アプリがお祝い。</>,
     body: 'お互いに「いいね」を送ったら連絡先が開示。LINE / Instagram がその瞬間に見えて、帰り道からすぐに繋がれます。',
     bg: 'linear-gradient(180deg, #FFD3DE 0%, #FFCDB2 100%)',
     route: '/mypage?preview=1&celebrate=1',
@@ -91,11 +91,12 @@ const SLIDES: Slide[] = [
 export function SectionHowto() {
   return (
     <section id="howto" className="relative">
-      {/* 導入見出し */}
+      {/* 導入見出し — 背景は第1スライドのトップ色 (#FFF3E0) に向かってクリームからフェード。
+          これで intro と第1スライドの背景が途切れずに繋がる。 */}
       <div
         className="relative overflow-hidden"
         style={{
-          background: 'linear-gradient(180deg, #FFF3E0 0%, #FBF7EC 100%)',
+          background: 'linear-gradient(180deg, #FBF7EC 0%, #FFF3E0 100%)',
           padding: '96px 0 72px',
         }}
       >

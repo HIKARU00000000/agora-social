@@ -1,156 +1,266 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AgoraLogo } from './agora-logo';
-import { ArrowRightIcon, MapPinIcon } from './icons';
-import { Lottie } from './lottie-player';
-import { BlobBg } from './blob-bg';
+import { ArrowRightIcon } from './icons';
 
 const APP_URL = 'https://agora-social-system.vercel.app';
 const VENUES_URL = `${APP_URL}/venues`;
 
 /**
- * HERO。アプリ本体と同じピーチグラデーション + 円形ぼかし装飾。
+ * HERO — アプリ本体(agora-social-system)の起動画面と同じ構造。
+ * 背景は開催の雰囲気動画 + ウォームオーバーレイ (サンセットトーン維持で本文は黒文字のまま可読)
+ * - 中央寄せ縦積み
+ * - 大きな n シルエット (E21 ロゴ)
+ * - 小さな「A G O R A」eyebrow
+ * - 大きな 2 行タイトル
+ * - 薄いサブテキスト
+ * - CTA ピル 2 つ (黒 + 白)
+ * - 周りに星 (sparkle) 装飾
  */
 export function SectionHero() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [heroInView, setHeroInView] = useState(true);
+
+  /* HERO が画面外に出たら固定動画を DOM 上は残したまま display:none に近い状態にして
+     引っ張られる動きゼロ + 次セクションが滑らかに被せられるようにする。 */
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      /* 下端を 80px 拡張して HERO を過ぎた後も少しの間、動画を見せ続ける。
+         contrast 上部の透過領域で動画を視認できるようにするため。 */
+      { threshold: 0, rootMargin: '0px 0px 80px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden"
-      style={{
-        minHeight: '100svh',
-        background: 'linear-gradient(180deg, #FFE59E 0%, #FFAE9A 55%, #FF9B8E 100%)',
-      }}
+      ref={sectionRef}
+      className="relative"
+      style={{ minHeight: '100svh' }}
     >
-      <BlobBg variant="warm" />
-
-      {/* 右上の大アーチシルエット */}
+      {/* 背景動画 — position: fixed でビューポート完全固定 (commons方式の引っ張り感ゼロ) */}
       <div
         aria-hidden
-        className="absolute pointer-events-none"
         style={{
-          top: '4%',
-          right: '-18%',
-          width: 'min(900px, 90vw)',
-          height: 'min(900px, 90vw)',
-          opacity: 0.07,
-          zIndex: 1,
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: '100svh',
+          width: '100vw',
+          overflow: 'hidden',
+          zIndex: 0,
+          visibility: heroInView ? 'visible' : 'hidden',
+          pointerEvents: 'none',
         }}
       >
-        <AgoraLogo color="#1C140E" />
+        <video
+          src="/videos/event-vibes.mp4"
+          poster="/videos/event-vibes-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+        />
+
+        {/* ウォームオーバーレイ — 可読性を上げるために濃度アップ */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(255,229,158,0.88) 0%, rgba(255,205,178,0.85) 45%, rgba(255,174,154,0.88) 75%, rgba(255,155,142,0.92) 100%)',
+          }}
+        />
+
+        {/* 星屑装飾 (アプリと同じ) — 動画と一緒にstickyする */}
+        <Sparkle style={{ top: '18%', left: '12%' }} size={14} delay="0s" />
+        <Sparkle style={{ top: '30%', right: '16%' }} size={11} delay="0.6s" />
+        <Sparkle style={{ top: '48%', left: '18%' }} size={9} delay="1.2s" />
+        <Sparkle style={{ top: '58%', right: '12%' }} size={13} delay="0.3s" />
+        <Sparkle style={{ bottom: '22%', left: '24%' }} size={10} delay="1.6s" />
       </div>
 
       <div
-        className="relative max-w-6xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-center"
-        style={{ minHeight: '100svh', paddingTop: '16vh', paddingBottom: '8vh', zIndex: 2 }}
+        className="relative mx-auto flex flex-col items-center text-center px-6"
+        style={{
+          minHeight: '100svh',
+          paddingTop: '16vh',
+          paddingBottom: '8vh',
+          maxWidth: 440,
+          zIndex: 3,
+        }}
       >
-        {/* 左: ロゴ・コピー・CTA */}
-        <div>
-          <div
-            className="inline-flex items-center gap-3 mb-6 lg:mb-8"
-            style={{ animation: 'rise 0.7s 0.05s both' }}
-          >
-            <span className="inline-flex w-14 h-14 lg:w-16 lg:h-16 items-center justify-center">
-              <AgoraLogo color="#1C140E" />
-            </span>
-            <span
-              className="font-serif font-semibold text-[32px] lg:text-[42px] leading-none"
-              style={{ letterSpacing: '0.18em' }}
-            >
-              AGORA
-            </span>
-          </div>
-
-          <h1
-            className="font-display text-[38px] leading-[1.18] sm:text-[46px] sm:leading-[1.14] lg:text-[64px] lg:leading-[1.08] tracking-[-0.015em]"
-            style={{ animation: 'rise 0.8s 0.2s both' }}
-          >
-            会ってから、<br />
-            <span className="brush-underline">繋がるアプリ。</span>
-          </h1>
-          <p
-            className="mt-6 lg:mt-7 text-[14px] lg:text-[16.5px] leading-[2.05] text-[color:var(--color-ink-soft)] max-w-[32rem]"
-            style={{ animation: 'rise 0.8s 0.4s both' }}
-          >
-            リアルイベントで出会って、話して、気が合えばアプリで繋がる。<br />
-            「まず会う」からはじまる、新しいマッチング。
-          </p>
-
-          <div
-            className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
-            style={{ animation: 'rise 0.8s 0.6s both' }}
-          >
-            {/* メインCTA: 黒いピル型 (アプリの「自分のQRコードを表示」と同じ構造) */}
-            <a
-              href={APP_URL}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-between gap-3 px-6 py-[16px] rounded-full text-white text-[14.5px] font-black tracking-[0.04em]"
-              style={{
-                background: '#1C140E',
-                boxShadow: '0 18px 40px -14px rgba(28,20,14,0.5)',
-                minWidth: 260,
-              }}
-            >
-              <span className="flex items-center gap-3">
-                <span
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full"
-                  style={{ background: 'rgba(255,255,255,0.15)' }}
-                >
-                  <AgoraLogo color="#fff" className="w-4 h-4" />
-                </span>
-                <span className="text-left">
-                  <span className="block leading-tight">アプリをはじめる</span>
-                  <span className="block text-[10.5px] font-medium opacity-70 mt-0.5">LINEで1分</span>
-                </span>
-              </span>
-              <ArrowRightIcon size={16} color="#fff" />
-            </a>
-
-            {/* サブCTA: 白いピル + 赤丸矢印 (アプリの「詳細を見る」と同じ) */}
-            <a
-              href={VENUES_URL}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-between gap-3 px-6 py-[16px] rounded-full text-[14px] font-black text-[color:var(--color-ink)] bg-white"
-              style={{
-                boxShadow: '0 10px 28px -14px rgba(28,20,14,0.3), 0 0 0 1px rgba(28,20,14,0.04)',
-              }}
-            >
-              <span className="flex items-center gap-2">
-                <MapPinIcon size={16} />
-                <span>会場を見る</span>
-              </span>
-              <span
-                className="inline-flex items-center justify-center w-7 h-7 rounded-full"
-                style={{ background: '#D94F4F', color: '#fff' }}
-              >
-                <ArrowRightIcon size={12} color="#fff" />
-              </span>
-            </a>
-          </div>
+        {/* 大きな n */}
+        <div
+          style={{
+            width: 'clamp(104px, 28vw, 140px)',
+            height: 'clamp(104px, 28vw, 140px)',
+            animation: 'rise 0.8s 0.05s both, float-y 5.5s ease-in-out infinite 0.8s',
+          }}
+        >
+          <AgoraLogo color="#1C140E" />
         </div>
 
-        {/* 右: Lottie ヒーロー */}
-        <div className="relative flex items-center justify-center min-h-[320px] lg:min-h-[480px]">
-          <div
-            className="relative w-[320px] lg:w-[440px] max-w-full aspect-square"
-            style={{ animation: 'rise 1.1s 0.3s both' }}
+        {/* eyebrow */}
+        <p
+          style={{
+            marginTop: 24,
+            marginBottom: 14,
+            fontSize: 10.5,
+            fontWeight: 900,
+            letterSpacing: '0.4em',
+            color: 'var(--color-ink-meta)',
+            animation: 'rise 0.8s 0.2s both',
+          }}
+        >
+          A G O R A
+        </p>
+
+        {/* 大きなタイトル (アプリの「リアルマッチングアプリ」と同じ階層) */}
+        <h1
+          className="font-display whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(28px, 7.6vw, 48px)',
+            lineHeight: 1.1,
+            letterSpacing: '-0.02em',
+            color: 'var(--color-ink)',
+            animation: 'rise 0.8s 0.3s both',
+          }}
+        >
+          <span className="brush-underline">リアルマッチングアプリ</span>
+        </h1>
+
+        {/* サブタイトル (アプリの「画面越しじゃない、…」と同じ階層) */}
+        <p
+          style={{
+            marginTop: 22,
+            fontSize: 14,
+            lineHeight: 1.95,
+            fontWeight: 600,
+            color: 'rgba(28,20,14,0.8)',
+            maxWidth: '26rem',
+            animation: 'rise 0.8s 0.45s both',
+          }}
+        >
+          リアルイベントで出会って、話して、
+          <br />
+          気が合えばアプリで繋がる。
+        </p>
+
+        {/* CTA 2 つ (アプリの「新規登録」「ログイン」と同じ配置) */}
+        <div
+          style={{
+            marginTop: 40,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+            width: '100%',
+            maxWidth: 340,
+            animation: 'rise 0.8s 0.6s both',
+          }}
+        >
+          <a
+            href={APP_URL}
+            target="_blank"
+            rel="noopener"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 10,
+              background: '#1C140E',
+              color: '#fff',
+              padding: '18px 28px',
+              borderRadius: 999,
+              fontSize: 15,
+              fontWeight: 900,
+              letterSpacing: '0.04em',
+              boxShadow: '0 18px 40px -14px rgba(28,20,14,0.55)',
+            }}
           >
-            {mounted && (
-              <Lottie
-                src="/onboarding/lottie/hero.json"
-                loop
-                autoplay
-                style={{ width: '100%', height: '100%' }}
-              />
-            )}
-          </div>
+            アプリをはじめる
+            <ArrowRightIcon size={16} color="#fff" />
+          </a>
+          <a
+            href={VENUES_URL}
+            target="_blank"
+            rel="noopener"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: '#fff',
+              color: 'var(--color-ink)',
+              padding: '16px 28px',
+              borderRadius: 999,
+              fontSize: 13.5,
+              fontWeight: 900,
+              boxShadow: '0 10px 24px -14px rgba(28,20,14,0.25)',
+            }}
+          >
+            会場・開催情報を見る
+          </a>
         </div>
+
+        {/* フッター注記 — CTA 直下に詰めて配置、他要素と同じ rise アニメ */}
+        <p
+          style={{
+            marginTop: 18,
+            fontSize: 11,
+            color: 'rgba(28,20,14,0.65)',
+            fontWeight: 600,
+            animation: 'rise 0.8s 0.7s both',
+          }}
+        >
+          ※ 本サービスは 18 歳以上 (高校生を除く) のみ利用可能です。
+        </p>
       </div>
     </section>
+  );
+}
+
+/** アプリと同じ星屑装飾 */
+function Sparkle({
+  style,
+  size = 10,
+  delay = '0s',
+}: {
+  style: React.CSSProperties;
+  size?: number;
+  delay?: string;
+}) {
+  return (
+    <span
+      aria-hidden
+      style={{
+        position: 'absolute',
+        width: size,
+        height: size,
+        animation: `fade 3s ease-in-out ${delay} infinite alternate`,
+        opacity: 0.55,
+        zIndex: 2,
+        ...style,
+      }}
+    >
+      <svg viewBox="0 0 24 24" fill="#1C140E" opacity="0.5">
+        <path d="M12 2 L13 10 L21 11 L13 12.5 L12 21 L11 12.5 L3 11 L11 10 Z" />
+      </svg>
+    </span>
   );
 }
