@@ -17,19 +17,16 @@ import { WatercolorDefs } from './_components/blob-bg';
  */
 
 /** contrast〜atmosphere 背景に配置する水彩シミ。
- *  sticky 背景化する前に前回の実績で見えていた 10 個分布を復元。 */
+ *  GlobalWatercolorBg 初期版と同じ 3 スポット配置:
+ *  大ピーチ右上、大ゴールド左下、小さなピンクアクセント */
 function WatercolorBlobs() {
   const spots = [
-    { top: '4%', right: '-18%', size: 420, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.55 },
-    { top: '14%', left: '-20%', size: 380, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.5 },
-    { top: '24%', right: '8%', size: 180, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.35 },
-    { top: '34%', left: '12%', size: 160, fill: 'wc-peach', filter: 'wc-rough-2', opacity: 0.4 },
-    { top: '44%', right: '-18%', size: 400, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.45 },
-    { top: '55%', left: '-15%', size: 380, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.5 },
-    { top: '65%', right: '14%', size: 150, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.3 },
-    { top: '75%', left: '18%', size: 200, fill: 'wc-gold', filter: 'wc-rough-2', opacity: 0.4 },
-    { top: '85%', right: '-18%', size: 380, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.55 },
-    { bottom: '-8%', left: '22%', size: 360, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.45 },
+    /* 大きなピーチ (右上) */
+    { top: '-5%', right: '-20%', size: 420, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.75 },
+    /* 大きなゴールド (左下) */
+    { bottom: '-10%', left: '-15%', size: 400, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.7 },
+    /* 小さなピンクアクセント (中段) */
+    { top: '45%', right: '20%', size: 120, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.4 },
   ];
 
   return (
