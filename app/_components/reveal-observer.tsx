@@ -48,7 +48,9 @@ export function RevealObserver() {
           }
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px 100px 0px' },
+      /* 要素の上端がビューポート下端から 12% 上に入ったときに発火 = "到達したら順に表示"
+         スクロール途中の事前発火を防ぐ。 */
+      { threshold: 0.12, rootMargin: '0px 0px -12% 0px' },
     );
 
     const observeAll = () => {
@@ -65,10 +67,14 @@ export function RevealObserver() {
         : null;
     mo?.observe(document.body, { childList: true, subtree: true });
 
-    /* 安全網: 3 秒後に未発火の要素を強制表示 */
+    /* 安全網: 15 秒後にビューポートに入っているのに is-in が付いてない要素だけ強制表示。
+       (スクロール途中の事前発火を防ぐため、遠くの要素には適用しない) */
     const fallback = window.setTimeout(() => {
-      document.querySelectorAll(selector).forEach((n) => n.classList.add('is-in'));
-    }, 3000);
+      document.querySelectorAll(selector).forEach((n) => {
+        const r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) n.classList.add('is-in');
+      });
+    }, 15000);
 
     return () => {
       io.disconnect();

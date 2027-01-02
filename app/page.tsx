@@ -17,16 +17,16 @@ import { WatercolorDefs } from './_components/blob-bg';
  */
 
 /** contrast〜atmosphere 背景に配置する水彩シミ。
- *  GlobalWatercolorBg 初期版と同じ 3 スポット配置:
- *  大ピーチ右上、大ゴールド左下、小さなピンクアクセント */
+ *  HERO 境界に大きな塊が出ないよう、ピーチを中段右、ゴールドを左下に配置。
+ *  sticky bg の上端(HERO と接する位置)には大シミを置かない。 */
 function WatercolorBlobs() {
   const spots = [
-    /* 大きなピーチ (右上) */
-    { top: '-5%', right: '-20%', size: 420, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.75 },
+    /* 大きなピーチ (中段右) */
+    { top: '25%', right: '-20%', size: 420, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.7 },
     /* 大きなゴールド (左下) */
     { bottom: '-10%', left: '-15%', size: 400, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.7 },
-    /* 小さなピンクアクセント (中段) */
-    { top: '45%', right: '20%', size: 120, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.4 },
+    /* 小さなピンクアクセント (下段右) */
+    { top: '55%', right: '20%', size: 120, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.4 },
   ];
 
   return (
