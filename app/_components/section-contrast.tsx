@@ -15,7 +15,7 @@ import { PeopleIcon, DoorIcon, QrIcon } from './icons';
  * - 気が合えばアプリで繋がって、後日仲良くなる
  */
 const APP_PAINS = [
-  { n: '1', text: '延々と続くチャットに疲れる' },
+  { n: '1', text: '延々と続くスワイプやチャットに疲れる' },
   { n: '2', text: '会うまでに、時間がかかる' },
   { n: '3', text: '会ってみたら「何か違う」' },
   { n: '4', text: '1対1でいきなり会うのが怖い' },
@@ -57,28 +57,26 @@ export function SectionContrast() {
           </p>
         </div>
 
-        <div className="reveal-stagger grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 items-stretch">
-          {/* 左: よくあるマッチングアプリ (通常の視覚ウェイト) */}
-          <article className="relative rounded-[20px] lg:rounded-[28px] p-4 sm:p-6 lg:p-9 bg-white border border-[color:var(--color-ink-hair)]">
-            <p className="text-[9.5px] lg:text-[10.5px] font-black tracking-[0.2em] lg:tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-2 lg:mb-3 leading-tight">
-              よくある
-              <br />
-              マッチングアプリ
+        <div className="reveal-stagger grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-4 lg:gap-6 items-stretch">
+          {/* 上(モバイル) / 左(PC): よくあるマッチングアプリ (通常の視覚ウェイト) */}
+          <article className="relative rounded-[22px] lg:rounded-[28px] p-5 sm:p-6 lg:p-9 bg-white border border-[color:var(--color-ink-hair)]">
+            <p className="text-[10.5px] lg:text-[10.5px] font-black tracking-[0.25em] lg:tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3 leading-tight">
+              よくあるマッチングアプリ
             </p>
-            <h3 className="font-display text-[15px] sm:text-[18px] lg:text-[24px] leading-[1.35] mb-4 lg:mb-6 text-[color:var(--color-ink)]">
+            <h3 className="font-display text-[20px] sm:text-[18px] lg:text-[24px] leading-[1.35] mb-5 lg:mb-6 text-[color:var(--color-ink)]">
               会うまでが、長い。
             </h3>
 
-            <ol className="space-y-2.5 lg:space-y-4">
+            <ol className="space-y-3.5 sm:space-y-2.5 lg:space-y-4">
               {APP_PAINS.map((f, i) => (
-                <li key={i} className="flex items-start gap-2 lg:gap-3">
+                <li key={i} className="flex items-start gap-3 sm:gap-2 lg:gap-3">
                   <span
-                    className="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 lg:w-9 lg:h-9 rounded-full font-black text-[10px] lg:text-[12px]"
+                    className="flex-shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-6 sm:h-6 lg:w-9 lg:h-9 rounded-full font-black text-[11px] sm:text-[10px] lg:text-[12px]"
                     style={{ background: 'rgba(28,20,14,0.08)', color: 'rgba(28,20,14,0.6)' }}
                   >
                     {f.n}
                   </span>
-                  <span className="text-[11.5px] sm:text-[13px] lg:text-[14px] text-[color:var(--color-ink)] leading-[1.6] pt-0.5 lg:pt-1.5">
+                  <span className="text-[13.5px] sm:text-[13px] lg:text-[14px] text-[color:var(--color-ink)] leading-[1.7] sm:leading-[1.6] pt-0.5 lg:pt-1.5">
                     {f.text}
                   </span>
                 </li>
@@ -86,24 +84,22 @@ export function SectionContrast() {
             </ol>
           </article>
 
-          {/* 右: AGORA (赤枠で強調 + 脈打つグロー) */}
+          {/* 下(モバイル) / 右(PC): AGORA (赤枠で強調 + 脈打つグロー) */}
           <article
-            className="relative rounded-[20px] lg:rounded-[28px] p-4 sm:p-6 lg:p-9 bg-white agora-card-pulse"
+            className="relative rounded-[22px] lg:rounded-[28px] p-5 sm:p-6 lg:p-9 bg-white agora-card-pulse"
           >
-            <p className="text-[9.5px] lg:text-[10.5px] font-black tracking-[0.2em] lg:tracking-[0.3em] mb-2 lg:mb-3 leading-tight" style={{ color: '#D94F4F' }}>
-              AGORAの
-              <br />
-              リアルマッチング
+            <p className="text-[10.5px] lg:text-[10.5px] font-black tracking-[0.25em] lg:tracking-[0.3em] mb-3 leading-tight" style={{ color: '#D94F4F' }}>
+              AGORAのリアルマッチング
             </p>
-            <h3 className="font-display text-[15px] sm:text-[18px] lg:text-[24px] leading-[1.3] mb-4 lg:mb-6">
+            <h3 className="font-display text-[20px] sm:text-[18px] lg:text-[24px] leading-[1.3] mb-5 lg:mb-6">
               <span className="brush-underline">まず会う</span>、だから速い。
             </h3>
 
-            <ol className="space-y-2.5 lg:space-y-4">
+            <ol className="space-y-3.5 sm:space-y-2.5 lg:space-y-4">
               {AGORA_FLOW.map((f, i) => (
-                <li key={i} className="flex items-start gap-2 lg:gap-3">
+                <li key={i} className="flex items-start gap-3 sm:gap-2 lg:gap-3">
                   <span
-                    className="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 lg:w-9 lg:h-9 rounded-full font-black text-[10px] lg:text-[12px]"
+                    className="flex-shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-6 sm:h-6 lg:w-9 lg:h-9 rounded-full font-black text-[11px] sm:text-[10px] lg:text-[12px]"
                     style={{
                       background: f.highlight ? '#D94F4F' : '#1C140E',
                       color: '#fff',
@@ -111,7 +107,7 @@ export function SectionContrast() {
                   >
                     {f.n}
                   </span>
-                  <span className={`text-[11.5px] sm:text-[13px] lg:text-[14px] text-[color:var(--color-ink)] leading-[1.6] pt-0.5 lg:pt-1.5 ${f.highlight ? 'font-black' : 'font-bold'}`}>
+                  <span className={`text-[13.5px] sm:text-[13px] lg:text-[14px] text-[color:var(--color-ink)] leading-[1.7] sm:leading-[1.6] pt-0.5 lg:pt-1.5 ${f.highlight ? 'font-black' : 'font-bold'}`}>
                     {f.text}
                   </span>
                 </li>
