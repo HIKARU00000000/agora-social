@@ -74,12 +74,12 @@ export default function HomePage() {
     <>
       <SectionHero />
       {/* contrast〜atmosphere: 背景(サンセットグラデ+水彩)を sticky で viewport に固定。
-          コンテンツだけスクロールして背景はそのまま留まる (パララックス効果)。 */}
+          コンテンツだけスクロールして背景はそのまま留まる (パララックス効果)。
+          wrapper 自身に overflow: hidden を付けると sticky が動かなくなるので注意。 */}
       <div
         style={{
           position: 'relative',
           zIndex: 1,
-          overflow: 'hidden',
         }}
       >
         {/* sticky 背景: wrapper が画面内にある間、viewport top に張り付く */}
