@@ -64,7 +64,7 @@ export function SectionContrast() {
               よくあるマッチングアプリの悩み
             </p>
             <h3 className="font-display text-[20px] sm:text-[18px] lg:text-[24px] leading-[1.35] mb-5 lg:mb-6 text-[color:var(--color-ink)]">
-              会うまでが、長い。
+              仲良くなるまでが、長い。
             </h3>
 
             <ol className="space-y-3.5 sm:space-y-2.5 lg:space-y-4">
@@ -92,7 +92,7 @@ export function SectionContrast() {
               AGORAのリアルマッチング
             </p>
             <h3 className="font-display text-[20px] sm:text-[18px] lg:text-[24px] leading-[1.3] mb-5 lg:mb-6">
-              <span className="brush-underline">まず会う</span>、だから速い。
+              <span className="brush-underline">まずは会って</span>、そこから仲良くなる。
             </h3>
 
             <ol className="space-y-3.5 sm:space-y-2.5 lg:space-y-4">
