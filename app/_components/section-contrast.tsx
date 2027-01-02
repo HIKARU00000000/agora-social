@@ -64,7 +64,7 @@ export function SectionContrast() {
               よくあるマッチングアプリ
             </p>
             <h3 className="font-display text-[20px] sm:text-[18px] lg:text-[24px] leading-[1.35] mb-5 lg:mb-6 text-[color:var(--color-ink)]">
-              会うまでが、長い。
+              よくあるマッチングアプリの悩み
             </h3>
 
             <ol className="space-y-3.5 sm:space-y-2.5 lg:space-y-4">
