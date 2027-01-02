@@ -78,13 +78,13 @@ export function SectionHero() {
           }}
         />
 
-        {/* ウォームオーバーレイ — 可読性を上げるために濃度アップ */}
+        {/* ウォームオーバーレイ — 可読性と動画の透け感のバランス */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(180deg, rgba(255,229,158,0.88) 0%, rgba(255,205,178,0.85) 45%, rgba(255,174,154,0.88) 75%, rgba(255,155,142,0.92) 100%)',
+              'linear-gradient(180deg, rgba(255,229,158,0.72) 0%, rgba(255,205,178,0.68) 45%, rgba(255,174,154,0.72) 75%, rgba(255,155,142,0.78) 100%)',
           }}
         />
 
