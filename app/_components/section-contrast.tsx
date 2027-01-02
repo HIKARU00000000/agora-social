@@ -22,7 +22,7 @@ const APP_PAINS = [
 ];
 
 const AGORA_FLOW = [
-  { n: '1', text: 'イベントで直接会える', icon: DoorIcon },
+  { n: '1', text: '好きな会場で気軽に会える', icon: DoorIcon },
   { n: '2', text: '1回の参加で、大勢の人と繋がれる', icon: PeopleIcon },
   { n: '3', text: '人柄・雰囲気が、その場で分かる' },
   { n: '4', text: 'お互い気が合えばアプリで繋がれる', icon: QrIcon, highlight: true },
