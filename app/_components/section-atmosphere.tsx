@@ -45,17 +45,19 @@ export function SectionAtmosphere() {
         {/* 見出し */}
         <div className="reveal text-center max-w-[36rem] mx-auto mb-10 lg:mb-14">
           <p className="text-[10.5px] font-black tracking-[0.45em] text-[color:var(--color-ink-meta)] mb-3">
-            当日の雰囲気
+            参加目的は自由
           </p>
           <h2 className="font-display text-[28px] sm:text-[36px] lg:text-[48px] leading-[1.22] tracking-[-0.01em]">
-            その場の熱量は、
+            目的は、
             <br className="sm:hidden" />
-            <span className="brush-underline">写真で。</span>
+            <span className="brush-underline">人それぞれでOK。</span>
           </h2>
-          <p className="mt-5 text-[13px] lg:text-[14.5px] leading-[2] text-[color:var(--color-ink-soft)]">
-            文字でいくら伝えても、
+          <p className="mt-5 text-[13.5px] lg:text-[14.5px] leading-[2.05] text-[color:var(--color-ink-soft)]">
+            友達作りや恋愛目的、
+            <br className="sm:hidden" />
+            人脈を広げたい人も。
             <br />
-            その場にいた時間には敵いません。
+            どんな理由でも、気軽に参加できます。
           </p>
         </div>
 
