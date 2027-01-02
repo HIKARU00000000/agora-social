@@ -76,19 +76,10 @@ html.js-reveal-ready .reveal-stagger:not(.is-in) > * {
   transform: translateY(26px) scale(0.95);
   will-change: opacity, transform;
 }
+/* 同じグループ(reveal-stagger)の子要素は同時に表示される */
 html.js-reveal-ready .reveal-stagger.is-in > * {
-  animation: reveal-stagger-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: reveal-stagger-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-/* stagger: 子要素が順次表示されるようにアニメの開始を 0.28 秒ずつずらす
-   (ゆったりとした カスケード表示) */
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(1) { animation-delay: 0s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(2) { animation-delay: 0.28s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(3) { animation-delay: 0.56s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(4) { animation-delay: 0.84s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(5) { animation-delay: 1.12s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(6) { animation-delay: 1.4s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(7) { animation-delay: 1.68s; }
-html.js-reveal-ready .reveal-stagger.is-in > *:nth-child(n+8) { animation-delay: 1.96s; }
 .reveal-stagger.is-in > *:nth-child(1) { transition-delay: 0s; }
 .reveal-stagger.is-in > *:nth-child(2) { transition-delay: 0.08s; }
 .reveal-stagger.is-in > *:nth-child(3) { transition-delay: 0.16s; }
