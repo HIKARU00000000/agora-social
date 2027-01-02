@@ -48,9 +48,9 @@ export function RevealObserver() {
           }
         }
       },
-      /* 要素の上端がビューポート下端から 12% 上に入ったときに発火 = "到達したら順に表示"
-         スクロール途中の事前発火を防ぐ。 */
-      { threshold: 0.12, rootMargin: '0px 0px -12% 0px' },
+      /* 要素の上端がビューポート下端から 25% 以上入ったときに発火 = "実際に到達してから表示"
+         スクロール途中の事前発火を防ぐため、閾値を厳しめに。 */
+      { threshold: 0.2, rootMargin: '0px 0px -25% 0px' },
     );
 
     const observeAll = () => {
