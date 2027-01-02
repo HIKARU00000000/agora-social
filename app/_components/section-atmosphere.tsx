@@ -59,13 +59,6 @@ export function SectionAtmosphere() {
             <br />
             どんな理由でも、気軽に参加できます。
           </p>
-          <p className="mt-6 text-[11.5px] lg:text-[12px] leading-[1.9] text-[color:var(--color-ink-meta)] font-medium">
-            ※ ビジネスの勧誘・MLM・宗教活動・その他営業目的での
-            <br className="sm:hidden" />
-            参加は固く禁止しています。
-            <br />
-            違反が発覚した場合は即時退会・再登録不可となります。
-          </p>
         </div>
 
         {/* コラージュグリッド */}
@@ -89,10 +82,12 @@ export function SectionAtmosphere() {
           <PhotoTile tile={{ bg: 'linear-gradient(135deg, #FFCDB2 0%, #FFE59E 100%)', hint: 'そのほか' }} cols={2} rows={2} rounded={20} />
         </div>
 
-        <p className="mt-10 text-center text-[11px] text-[color:var(--color-ink-meta)] font-medium leading-[1.8]">
-          ※ 2026年11月開催時の様子。
+        <p className="mt-10 text-center text-[11.5px] lg:text-[12px] text-[color:var(--color-ink-meta)] font-medium leading-[1.9] max-w-[34rem] mx-auto">
+          ※ ビジネスの勧誘・MLM・宗教活動・その他営業目的での
           <br className="sm:hidden" />
-          {' '}プライバシー配慮のため、顔はぼかしています。
+          参加は固く禁止しています。
+          <br />
+          違反が発覚した場合は即時退会・再登録不可となります。
         </p>
       </div>
     </section>
