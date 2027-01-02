@@ -59,6 +59,13 @@ export function SectionAtmosphere() {
             <br />
             どんな理由でも、気軽に参加できます。
           </p>
+          <p className="mt-6 text-[11.5px] lg:text-[12px] leading-[1.9] text-[color:var(--color-ink-meta)] font-medium">
+            ※ ビジネスの勧誘・MLM・宗教活動・その他営業目的での
+            <br className="sm:hidden" />
+            参加は固く禁止しています。
+            <br />
+            違反が発覚した場合は即時退会・再登録不可となります。
+          </p>
         </div>
 
         {/* コラージュグリッド */}
