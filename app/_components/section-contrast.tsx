@@ -61,10 +61,10 @@ export function SectionContrast() {
           {/* 上(モバイル) / 左(PC): よくあるマッチングアプリ (通常の視覚ウェイト) */}
           <article className="relative rounded-[22px] lg:rounded-[28px] p-5 sm:p-6 lg:p-9 bg-white border border-[color:var(--color-ink-hair)]">
             <p className="text-[10.5px] lg:text-[10.5px] font-black tracking-[0.25em] lg:tracking-[0.3em] text-[color:var(--color-ink-meta)] mb-3 leading-tight">
-              よくあるマッチングアプリ
+              よくあるマッチングアプリの悩み
             </p>
             <h3 className="font-display text-[20px] sm:text-[18px] lg:text-[24px] leading-[1.35] mb-5 lg:mb-6 text-[color:var(--color-ink)]">
-              よくあるマッチングアプリの悩み
+              会うまでが、長い。
             </h3>
 
             <ol className="space-y-3.5 sm:space-y-2.5 lg:space-y-4">
