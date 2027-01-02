@@ -17,20 +17,14 @@ import { WatercolorDefs } from './_components/blob-bg';
  */
 
 /** contrast〜atmosphere 背景に配置する水彩シミ。
- *  wrapper 全長に均一に散らして「水玉模様」の世界観を作る。 */
+ *  固定背景(sticky)で1ビューポート内に配置するので、控えめな数に絞り上下にバランス良く。 */
 function WatercolorBlobs() {
-  /* 縦方向の散りばめ位置 (%): 上から下まで均一に */
   const spots = [
-    { top: '4%', right: '-18%', size: 420, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.55 },
-    { top: '14%', left: '-20%', size: 380, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.5 },
-    { top: '24%', right: '8%', size: 180, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.35 },
-    { top: '34%', left: '12%', size: 160, fill: 'wc-peach', filter: 'wc-rough-2', opacity: 0.4 },
-    { top: '44%', right: '-18%', size: 400, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.45 },
-    { top: '55%', left: '-15%', size: 380, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.5 },
-    { top: '65%', right: '14%', size: 150, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.3 },
-    { top: '75%', left: '18%', size: 200, fill: 'wc-gold', filter: 'wc-rough-2', opacity: 0.4 },
-    { top: '85%', right: '-18%', size: 380, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.55 },
-    { bottom: '-8%', left: '22%', size: 360, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.45 },
+    { top: '5%', right: '-20%', size: 420, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.55 },
+    { top: '25%', left: '-18%', size: 380, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.5 },
+    { top: '40%', right: '10%', size: 160, fill: 'wc-pink', filter: 'wc-rough-2', opacity: 0.35 },
+    { bottom: '18%', left: '-18%', size: 380, fill: 'wc-peach', filter: 'wc-rough-3', opacity: 0.5 },
+    { bottom: '-8%', right: '-15%', size: 400, fill: 'wc-gold', filter: 'wc-rough-3', opacity: 0.55 },
   ];
 
   return (
@@ -79,20 +73,40 @@ export default function HomePage() {
   return (
     <>
       <SectionHero />
-      {/* contrast〜atmosphere: 上部 60px は動画を透かす余白 → その下から元のサンセットグラデ */}
+      {/* contrast〜atmosphere: 背景(サンセットグラデ+水彩)を sticky で viewport に固定。
+          コンテンツだけスクロールして背景はそのまま留まる (パララックス効果)。 */}
       <div
         style={{
           position: 'relative',
           zIndex: 1,
-          background:
-            'linear-gradient(180deg, transparent 0, transparent 60px, #FFE59E 60px, #FFCDB2 35%, #FFAE9A 70%, #FF9B8E 100%)',
           overflow: 'hidden',
         }}
       >
-        <WatercolorBlobs />
-        <SectionContrast />
-        <SectionStats />
-        <SectionAtmosphere />
+        {/* sticky 背景: wrapper が画面内にある間、viewport top に張り付く */}
+        <div
+          aria-hidden
+          style={{
+            position: 'sticky',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '100svh',
+            width: '100%',
+            marginBottom: '-100svh',
+            zIndex: 0,
+            background:
+              'linear-gradient(180deg, transparent 0, transparent 60px, #FFE59E 60px, #FFCDB2 35%, #FFAE9A 70%, #FF9B8E 100%)',
+            overflow: 'hidden',
+          }}
+        >
+          <WatercolorBlobs />
+        </div>
+        {/* コンテンツ: 通常スクロール */}
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <SectionContrast />
+          <SectionStats />
+          <SectionAtmosphere />
+        </div>
       </div>
       {/* ここから下はクリーム背景で区切る */}
       <div
